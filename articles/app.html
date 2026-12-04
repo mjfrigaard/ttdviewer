@@ -37,6 +37,7 @@
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
 <li><a class="dropdown-item" href="../articles/app.html">App</a></li>
+    <li><a class="dropdown-item" href="../articles/complexity.html">Code complexity</a></li>
     <li><a class="dropdown-item" href="../articles/data.html">Data</a></li>
     <li><a class="dropdown-item" href="../articles/graphs.html">Graphs</a></li>
     <li><a class="dropdown-item" href="../articles/lists.html">Lists</a></li>
@@ -92,16 +93,19 @@ functions that call <code>NS()</code> or
 <code>moduleServer()</code>:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>stackcallr<span class="sc">::</span><span class="fu">call_tree_dir</span>(<span class="st">"../R"</span>, <span class="at">root =</span> <span class="st">"launch"</span>, <span class="at">modules_only =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>█─launch</span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>├─mod_input_ui</span>
-<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>├─mod_download_ui</span>
-<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>├─mod_summary_ui</span>
-<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>├─mod_plot_ui</span>
-<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>├─mod_list_ui</span>
-<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>├─mod_input_server</span>
-<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a>├─mod_download_server</span>
-<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>├─mod_summary_server</span>
-<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>├─mod_list_server</span>
-<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a>└─mod_plot_server</span></code></pre></div>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>├─display_type</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>├─█─app_ui</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>│ ├─mod_input_ui</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>│ ├─mod_download_ui</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>│ ├─mod_summary_ui</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>│ ├─mod_plot_ui</span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a>│ └─mod_list_ui</span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>└─█─app_server</span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>  ├─mod_input_server</span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a>  ├─mod_download_server</span>
+<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>  ├─mod_summary_server</span>
+<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a>  ├─mod_list_server</span>
+<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a>  └─mod_plot_server</span></code></pre></div>
 <div class="section level3">
 <h3 id="variable-inputs">Variable inputs<a class="anchor" aria-label="anchor" href="#variable-inputs"></a>
 </h3>

@@ -19,16 +19,19 @@ The call tree below is built with
 ``` r
 stackcallr::call_tree_dir("../R", root = "launch", modules_only = TRUE)
 █─launch
-├─mod_input_ui
-├─mod_download_ui
-├─mod_summary_ui
-├─mod_plot_ui
-├─mod_list_ui
-├─mod_input_server
-├─mod_download_server
-├─mod_summary_server
-├─mod_list_server
-└─mod_plot_server
+├─display_type
+├─█─app_ui
+│ ├─mod_input_ui
+│ ├─mod_download_ui
+│ ├─mod_summary_ui
+│ ├─mod_plot_ui
+│ └─mod_list_ui
+└─█─app_server
+  ├─mod_input_server
+  ├─mod_download_server
+  ├─mod_summary_server
+  ├─mod_list_server
+  └─mod_plot_server
 ```
 
 ### Variable inputs
