@@ -70,3 +70,10 @@ a:hover {
 h1, h2, h3 {
   letter-spacing: 0.01em;
 }
+
+/* Center mermaid diagrams (Quarto cells and README blocks) */
+svg.mermaid-js,
+div.mermaid > svg {
+  display: block;
+  margin: 0 auto;
+}
