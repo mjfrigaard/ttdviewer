@@ -10,5 +10,5 @@
 ^pkgdown$
 ^\.github$
 ^\.positai$
-^\.claude$
 ^vignettes/articles$
+^vignettes/\.quarto$

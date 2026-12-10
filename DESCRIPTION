@@ -34,9 +34,12 @@ Imports:
     vroom,
     zip
 Suggests:
+    covr,
     crayon,
+    glockr,
     knitr,
     lobstr,
+    quarto,
     rmarkdown,
     stackcallr,
     testthat (>= 3.0.0),
@@ -44,13 +47,13 @@ Suggests:
     tidytuesdayR,
     ttmeta,
     withr
-Remotes:
+Remotes: 
     alastairrushworth/inspectdf,
     long39ng/listviewerlite,
     r4ds/ttmeta,
-    mjfrigaard/stackcallr
-VignetteBuilder:
-    knitr
+    mjfrigaard/stackcallr,
+    mjfrigaard/glockr
+VignetteBuilder:knitr, quarto
 Config/Needs/website: pkgdown, mjfrigaard/glockr, rprojroot
 Config/testthat/edition: 3
 Encoding: UTF-8
