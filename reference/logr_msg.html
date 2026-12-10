@@ -21,7 +21,8 @@ a plain text log file."></head><body>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/app.html">App</a></li>
-    <li><a class="dropdown-item" href="../articles/complexity.html">Code complexity</a></li>
+    <li><a class="dropdown-item" href="../articles/code-complexity.html">Code complexity</a></li>
+    <li><a class="dropdown-item" href="../articles/code-health.html">Code health</a></li>
     <li><a class="dropdown-item" href="../articles/data.html">Data</a></li>
     <li><a class="dropdown-item" href="../articles/graphs.html">Graphs</a></li>
     <li><a class="dropdown-item" href="../articles/lists.html">Lists</a></li>
@@ -110,7 +111,7 @@ to the file as plain text lines.</p></li>
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># log a simple informational message to the console</span></span></span>
 <span class="r-in"><span><span class="fu">logr_msg</span><span class="op">(</span><span class="st">"Application started."</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> INFO [2026-12-10 05:14:33] Application started.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> INFO [2026-12-10 07:20:07] Application started.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># log an error message to the console and a plain text file</span></span></span>
 <span class="r-in"><span><span class="fu">logr_msg</span><span class="op">(</span></span></span>
@@ -118,14 +119,14 @@ to the file as plain text lines.</p></li>
 <span class="r-in"><span>  level <span class="op">=</span> <span class="st">"ERROR"</span>,</span></span>
 <span class="r-in"><span>  log_file <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/tempfile.html" class="external-link">tempdir</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"error_log.txt"</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> ERROR [2026-12-10 05:14:33] Failed to connect to the database.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> ERROR [2026-12-10 07:20:07] Failed to connect to the database.</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># log a warning message to the console only</span></span></span>
 <span class="r-in"><span><span class="fu">logr_msg</span><span class="op">(</span></span></span>
 <span class="r-in"><span>  message <span class="op">=</span> <span class="st">"Low memory warning."</span>,</span></span>
 <span class="r-in"><span>  level <span class="op">=</span> <span class="st">"WARN"</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> WARN [2026-12-10 05:14:33] Low memory warning.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> WARN [2026-12-10 07:20:07] Low memory warning.</span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
