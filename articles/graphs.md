@@ -25,17 +25,17 @@ function to collect four lists of data from the
 ``` r
 
 ttd <- load_tt_data("Netflix Titles")
-#> INFO [2026-12-04 17:18:14] Starting import for netflix_titles.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2021/2021-04-20/netflix_titles.csv
-#> SUCCESS [2026-12-04 17:18:14] Successfully loaded netflix_titles.csv
+#> INFO [2026-12-10 05:15:07] Starting import for netflix_titles.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2021/2021-04-20/netflix_titles.csv
+#> SUCCESS [2026-12-10 05:15:07] Successfully loaded netflix_titles.csv
 purrr::map(.x = ttd, .f = attr, "clean_title")
 #> $netflix_titles.csv
 #> [1] "netflix_titles"
 # for a list with two datasets, we'll use the `"Space Launches"` data
 ttd2 <- load_tt_data("Space Launches")
-#> INFO [2026-12-04 17:18:14] Starting import for agencies.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/agencies.csv
-#> SUCCESS [2026-12-04 17:18:14] Successfully loaded agencies.csv
-#> INFO [2026-12-04 17:18:14] Starting import for launches.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/launches.csv
-#> SUCCESS [2026-12-04 17:18:14] Successfully loaded launches.csv
+#> INFO [2026-12-10 05:15:07] Starting import for agencies.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/agencies.csv
+#> SUCCESS [2026-12-10 05:15:07] Successfully loaded agencies.csv
+#> INFO [2026-12-10 05:15:07] Starting import for launches.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/launches.csv
+#> SUCCESS [2026-12-10 05:15:08] Successfully loaded launches.csv
 purrr::map(.x = ttd2, .f = attr, "clean_title")
 #> $agencies.csv
 #> [1] "space_launches"
@@ -44,12 +44,12 @@ purrr::map(.x = ttd2, .f = attr, "clean_title")
 #> [1] "space_launches"
 # "Moore's Law" contains three datasets
 ttd3 <- load_tt_data("Moore’s Law")
-#> INFO [2026-12-04 17:18:14] Starting import for cpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/cpu.csv
-#> SUCCESS [2026-12-04 17:18:14] Successfully loaded cpu.csv
-#> INFO [2026-12-04 17:18:14] Starting import for gpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/gpu.csv
-#> SUCCESS [2026-12-04 17:18:14] Successfully loaded gpu.csv
-#> INFO [2026-12-04 17:18:14] Starting import for ram.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/ram.csv
-#> SUCCESS [2026-12-04 17:18:14] Successfully loaded ram.csv
+#> INFO [2026-12-10 05:15:08] Starting import for cpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/cpu.csv
+#> SUCCESS [2026-12-10 05:15:08] Successfully loaded cpu.csv
+#> INFO [2026-12-10 05:15:08] Starting import for gpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/gpu.csv
+#> SUCCESS [2026-12-10 05:15:08] Successfully loaded gpu.csv
+#> INFO [2026-12-10 05:15:08] Starting import for ram.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/ram.csv
+#> SUCCESS [2026-12-10 05:15:08] Successfully loaded ram.csv
 purrr::map(.x = ttd3, .f = attr, "clean_title")
 #> $cpu.csv
 #> [1] "moores_law"
@@ -62,30 +62,30 @@ purrr::map(.x = ttd3, .f = attr, "clean_title")
 # finally, we'll download the "LEGO database" data with 12 datasets into the
 # ttd_many list:
 ttd_many <- load_tt_data("LEGO database")
-#> INFO [2026-12-04 17:18:14] Starting import for colors.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/colors.csv.gz
-#> SUCCESS [2026-12-04 17:18:14] Successfully loaded colors.csv.gz
-#> INFO [2026-12-04 17:18:14] Starting import for elements.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/elements.csv.gz
-#> SUCCESS [2026-12-04 17:18:15] Successfully loaded elements.csv.gz
-#> INFO [2026-12-04 17:18:15] Starting import for inventories.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventories.csv.gz
-#> SUCCESS [2026-12-04 17:18:15] Successfully loaded inventories.csv.gz
-#> INFO [2026-12-04 17:18:15] Starting import for inventory_minifigs.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_minifigs.csv.gz
-#> SUCCESS [2026-12-04 17:18:15] Successfully loaded inventory_minifigs.csv.gz
-#> INFO [2026-12-04 17:18:15] Starting import for inventory_parts.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_parts.csv.gz
-#> SUCCESS [2026-12-04 17:18:15] Successfully loaded inventory_parts.csv.gz
-#> INFO [2026-12-04 17:18:16] Starting import for inventory_sets.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_sets.csv.gz
-#> SUCCESS [2026-12-04 17:18:16] Successfully loaded inventory_sets.csv.gz
-#> INFO [2026-12-04 17:18:16] Starting import for minifigs.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/minifigs.csv.gz
-#> SUCCESS [2026-12-04 17:18:16] Successfully loaded minifigs.csv.gz
-#> INFO [2026-12-04 17:18:16] Starting import for part_categories.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/part_categories.csv.gz
-#> SUCCESS [2026-12-04 17:18:16] Successfully loaded part_categories.csv.gz
-#> INFO [2026-12-04 17:18:16] Starting import for part_relationships.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/part_relationships.csv.gz
-#> SUCCESS [2026-12-04 17:18:16] Successfully loaded part_relationships.csv.gz
-#> INFO [2026-12-04 17:18:16] Starting import for parts.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/parts.csv.gz
-#> SUCCESS [2026-12-04 17:18:16] Successfully loaded parts.csv.gz
-#> INFO [2026-12-04 17:18:16] Starting import for sets.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/sets.csv.gz
-#> SUCCESS [2026-12-04 17:18:16] Successfully loaded sets.csv.gz
-#> INFO [2026-12-04 17:18:16] Starting import for themes.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/themes.csv.gz
-#> SUCCESS [2026-12-04 17:18:16] Successfully loaded themes.csv.gz
+#> INFO [2026-12-10 05:15:08] Starting import for colors.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/colors.csv.gz
+#> SUCCESS [2026-12-10 05:15:08] Successfully loaded colors.csv.gz
+#> INFO [2026-12-10 05:15:08] Starting import for elements.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/elements.csv.gz
+#> SUCCESS [2026-12-10 05:15:08] Successfully loaded elements.csv.gz
+#> INFO [2026-12-10 05:15:08] Starting import for inventories.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventories.csv.gz
+#> SUCCESS [2026-12-10 05:15:08] Successfully loaded inventories.csv.gz
+#> INFO [2026-12-10 05:15:08] Starting import for inventory_minifigs.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_minifigs.csv.gz
+#> SUCCESS [2026-12-10 05:15:08] Successfully loaded inventory_minifigs.csv.gz
+#> INFO [2026-12-10 05:15:08] Starting import for inventory_parts.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_parts.csv.gz
+#> SUCCESS [2026-12-10 05:15:09] Successfully loaded inventory_parts.csv.gz
+#> INFO [2026-12-10 05:15:10] Starting import for inventory_sets.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_sets.csv.gz
+#> SUCCESS [2026-12-10 05:15:10] Successfully loaded inventory_sets.csv.gz
+#> INFO [2026-12-10 05:15:10] Starting import for minifigs.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/minifigs.csv.gz
+#> SUCCESS [2026-12-10 05:15:10] Successfully loaded minifigs.csv.gz
+#> INFO [2026-12-10 05:15:10] Starting import for part_categories.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/part_categories.csv.gz
+#> SUCCESS [2026-12-10 05:15:10] Successfully loaded part_categories.csv.gz
+#> INFO [2026-12-10 05:15:10] Starting import for part_relationships.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/part_relationships.csv.gz
+#> SUCCESS [2026-12-10 05:15:10] Successfully loaded part_relationships.csv.gz
+#> INFO [2026-12-10 05:15:10] Starting import for parts.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/parts.csv.gz
+#> SUCCESS [2026-12-10 05:15:10] Successfully loaded parts.csv.gz
+#> INFO [2026-12-10 05:15:10] Starting import for sets.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/sets.csv.gz
+#> SUCCESS [2026-12-10 05:15:10] Successfully loaded sets.csv.gz
+#> INFO [2026-12-10 05:15:10] Starting import for themes.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/themes.csv.gz
+#> SUCCESS [2026-12-10 05:15:10] Successfully loaded themes.csv.gz
 purrr::map(.x = ttd_many, .f = attr, "clean_title")
 #> $colors.csv.gz
 #> [1] "lego_database"
@@ -325,14 +325,14 @@ inspectdf::inspect_types(
 inspect_plot(ttd = 
     list("agencies.csv" = ttd2[[1]]), 
   plots = "types")
-#> INFO [2026-12-04 17:18:18] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:18] Beginning plot type 'types'
+#> INFO [2026-12-10 05:15:11] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:11] Beginning plot type 'types'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-2-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:18] Completed plot type 'types'
-    #> SUCCESS [2026-12-04 17:18:18] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:11] Completed plot type 'types'
+    #> SUCCESS [2026-12-10 05:15:11] inspect_plot(): all requested plots finished
     #> NULL
 
 #### `if (length(ttd) == 2)`
@@ -389,14 +389,14 @@ inspect_plot(
   ttd = list("cpu.csv" = ttd3[[1]]),
   plots = "types"
   )
-#> INFO [2026-12-04 17:18:22] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:22] Beginning plot type 'types'
+#> INFO [2026-12-10 05:15:14] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:14] Beginning plot type 'types'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-6-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:22] Completed plot type 'types'
-    #> SUCCESS [2026-12-04 17:18:22] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:14] Completed plot type 'types'
+    #> SUCCESS [2026-12-10 05:15:14] inspect_plot(): all requested plots finished
     #> NULL
 
 ``` r
@@ -416,14 +416,14 @@ inspect_plot(
   ttd = list("gpu.csv" = ttd3[[2]]), 
   plots = "types"
   )
-#> INFO [2026-12-04 17:18:25] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:25] Beginning plot type 'types'
+#> INFO [2026-12-10 05:15:16] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:16] Beginning plot type 'types'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-8-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:25] Completed plot type 'types'
-    #> SUCCESS [2026-12-04 17:18:25] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:16] Completed plot type 'types'
+    #> SUCCESS [2026-12-10 05:15:16] inspect_plot(): all requested plots finished
     #> NULL
 
 ``` r
@@ -443,14 +443,14 @@ inspect_plot(
   ttd = list("ram.csv" = ttd3[[3]]), 
   plots = "types"
   )
-#> INFO [2026-12-04 17:18:27] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:27] Beginning plot type 'types'
+#> INFO [2026-12-10 05:15:17] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:17] Beginning plot type 'types'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-10-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:28] Completed plot type 'types'
-    #> SUCCESS [2026-12-04 17:18:28] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:18] Completed plot type 'types'
+    #> SUCCESS [2026-12-10 05:15:18] inspect_plot(): all requested plots finished
     #> NULL
 
 ### inspect_mem()
@@ -475,14 +475,14 @@ inspect_plot(
   ttd = list("netflix_titles.csv" = ttd[[1]]), 
   plots = "mem"
   )
-#> INFO [2026-12-04 17:18:30] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:30] Beginning plot type 'mem'
+#> INFO [2026-12-10 05:15:19] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:19] Beginning plot type 'mem'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-12-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:31] Completed plot type 'mem'
-    #> SUCCESS [2026-12-04 17:18:31] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:19] Completed plot type 'mem'
+    #> SUCCESS [2026-12-10 05:15:19] inspect_plot(): all requested plots finished
     #> NULL
 
 #### `if (length(ttd) == 2)`
@@ -507,14 +507,14 @@ inspect_plot(
     "launches.csv" = ttd2[[2]]
     ), 
   plots = "mem")
-#> INFO [2026-12-04 17:18:33] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:33] Beginning plot type 'mem'
+#> INFO [2026-12-10 05:15:21] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:21] Beginning plot type 'mem'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-14-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:34] Completed plot type 'mem'
-    #> SUCCESS [2026-12-04 17:18:34] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:22] Completed plot type 'mem'
+    #> SUCCESS [2026-12-10 05:15:22] inspect_plot(): all requested plots finished
     #> NULL
 
 #### `if (length(ttd) >= 3)`
@@ -538,14 +538,14 @@ inspect_plot(
   ttd = list("cpu.csv" = ttd3[[1]]), 
   plots = "mem"
   )
-#> INFO [2026-12-04 17:18:36] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:36] Beginning plot type 'mem'
+#> INFO [2026-12-10 05:15:23] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:23] Beginning plot type 'mem'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-16-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:36] Completed plot type 'mem'
-    #> SUCCESS [2026-12-04 17:18:36] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:23] Completed plot type 'mem'
+    #> SUCCESS [2026-12-10 05:15:23] inspect_plot(): all requested plots finished
     #> NULL
 
 ``` r
@@ -565,14 +565,14 @@ inspect_plot(
   ttd = list("gpu.csv" = ttd3[[2]]), 
   plots = "mem"
   )
-#> INFO [2026-12-04 17:18:38] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:38] Beginning plot type 'mem'
+#> INFO [2026-12-10 05:15:25] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:25] Beginning plot type 'mem'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-18-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:39] Completed plot type 'mem'
-    #> SUCCESS [2026-12-04 17:18:39] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:25] Completed plot type 'mem'
+    #> SUCCESS [2026-12-10 05:15:25] inspect_plot(): all requested plots finished
     #> NULL
 
 ``` r
@@ -597,14 +597,14 @@ inspect_plot(
   ttd = list("ram.csv" = ttd3[[3]]), 
   plots = "mem"
   )
-#> INFO [2026-12-04 17:18:40] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:40] Beginning plot type 'mem'
+#> INFO [2026-12-10 05:15:26] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:26] Beginning plot type 'mem'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-20-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:41] Completed plot type 'mem'
-    #> SUCCESS [2026-12-04 17:18:41] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:26] Completed plot type 'mem'
+    #> SUCCESS [2026-12-10 05:15:26] inspect_plot(): all requested plots finished
     #> NULL
 
 ### inspect_cor()
@@ -658,14 +658,14 @@ inspect_plot(
     ), 
   plots = "cor"
   )
-#> INFO [2026-12-04 17:18:42] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:42] Beginning plot type 'cor'
+#> INFO [2026-12-10 05:15:27] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:27] Beginning plot type 'cor'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-22-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:43] Completed plot type 'cor'
-    #> SUCCESS [2026-12-04 17:18:43] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:28] Completed plot type 'cor'
+    #> SUCCESS [2026-12-10 05:15:28] inspect_plot(): all requested plots finished
     #> NULL
 
 #### `if (length(ttd) == 2)`
@@ -728,14 +728,14 @@ inspect_plot(
   ), 
   plots = "cor"
   )
-#> INFO [2026-12-04 17:18:45] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:45] Beginning plot type 'cor'
+#> INFO [2026-12-10 05:15:29] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:29] Beginning plot type 'cor'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-26-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:45] Completed plot type 'cor'
-    #> SUCCESS [2026-12-04 17:18:45] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:29] Completed plot type 'cor'
+    #> SUCCESS [2026-12-10 05:15:29] inspect_plot(): all requested plots finished
     #> NULL
 
 #### `if (length(ttd) >= 3)`
@@ -782,14 +782,14 @@ inspectdf::inspect_cor(
 inspect_plot(
   ttd = list("cpu.csv" = ttd3[[1]]), 
   plots = "cor")
-#> INFO [2026-12-04 17:18:47] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:47] Beginning plot type 'cor'
+#> INFO [2026-12-10 05:15:30] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:30] Beginning plot type 'cor'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-29-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:47] Completed plot type 'cor'
-    #> SUCCESS [2026-12-04 17:18:47] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:30] Completed plot type 'cor'
+    #> SUCCESS [2026-12-10 05:15:30] inspect_plot(): all requested plots finished
     #> NULL
 
 ``` r
@@ -811,14 +811,14 @@ inspectdf::inspect_cor(
 inspect_plot(
   ttd = list("gpu.csv" = ttd3[[2]]), 
   plots = "cor")
-#> INFO [2026-12-04 17:18:49] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:49] Beginning plot type 'cor'
+#> INFO [2026-12-10 05:15:32] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:32] Beginning plot type 'cor'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-31-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:49] Completed plot type 'cor'
-    #> SUCCESS [2026-12-04 17:18:49] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:32] Completed plot type 'cor'
+    #> SUCCESS [2026-12-10 05:15:32] inspect_plot(): all requested plots finished
     #> NULL
 
 ``` r
@@ -840,14 +840,14 @@ inspectdf::inspect_cor(
 inspect_plot(
   ttd = list("ram.csv" = ttd3[[3]]), 
   plots = "cor")
-#> INFO [2026-12-04 17:18:51] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:51] Beginning plot type 'cor'
+#> INFO [2026-12-10 05:15:33] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:33] Beginning plot type 'cor'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-33-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:51] Completed plot type 'cor'
-    #> SUCCESS [2026-12-04 17:18:51] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:33] Completed plot type 'cor'
+    #> SUCCESS [2026-12-10 05:15:33] inspect_plot(): all requested plots finished
     #> NULL
     # for all other dataset in the list
 
@@ -874,14 +874,14 @@ inspectdf::inspect_imb(
 inspect_plot(
   ttd = list("netflix_titles.csv" = ttd[[1]]), 
   plots = "imb")
-#> INFO [2026-12-04 17:18:54] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:54] Beginning plot type 'imb'
+#> INFO [2026-12-10 05:15:35] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:35] Beginning plot type 'imb'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-35-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:54] Completed plot type 'imb'
-    #> SUCCESS [2026-12-04 17:18:54] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:35] Completed plot type 'imb'
+    #> SUCCESS [2026-12-10 05:15:35] inspect_plot(): all requested plots finished
     #> NULL
 
 #### `if (length(ttd) == 2)`
@@ -908,14 +908,14 @@ inspect_plot(
     "launches.csv" = ttd2[[2]]
     ), 
   plots = "imb")
-#> INFO [2026-12-04 17:18:56] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:56] Beginning plot type 'imb'
+#> INFO [2026-12-10 05:15:37] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:37] Beginning plot type 'imb'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-37-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:57] Completed plot type 'imb'
-    #> SUCCESS [2026-12-04 17:18:57] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:37] Completed plot type 'imb'
+    #> SUCCESS [2026-12-10 05:15:37] inspect_plot(): all requested plots finished
     #> NULL
 
 #### `if (length(ttd) >= 3)`
@@ -939,14 +939,14 @@ inspectdf::inspect_imb(
 inspect_plot(
   ttd = list("cpu.csv" = ttd3[[1]]), 
   plots = "imb")
-#> INFO [2026-12-04 17:18:59] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:18:59] Beginning plot type 'imb'
+#> INFO [2026-12-10 05:15:38] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:38] Beginning plot type 'imb'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-39-1.png)
 
-    #> SUCCESS [2026-12-04 17:18:59] Completed plot type 'imb'
-    #> SUCCESS [2026-12-04 17:18:59] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:38] Completed plot type 'imb'
+    #> SUCCESS [2026-12-10 05:15:38] inspect_plot(): all requested plots finished
     #> NULL
 
 ``` r
@@ -966,14 +966,14 @@ inspectdf::inspect_imb(
 inspect_plot(
   ttd = list("gpu.csv" = ttd3[[2]]), 
   plots = "imb")
-#> INFO [2026-12-04 17:19:01] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:19:01] Beginning plot type 'imb'
+#> INFO [2026-12-10 05:15:40] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:40] Beginning plot type 'imb'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-41-1.png)
 
-    #> SUCCESS [2026-12-04 17:19:01] Completed plot type 'imb'
-    #> SUCCESS [2026-12-04 17:19:01] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:40] Completed plot type 'imb'
+    #> SUCCESS [2026-12-10 05:15:40] inspect_plot(): all requested plots finished
     #> NULL
 
 ``` r
@@ -993,14 +993,14 @@ inspectdf::inspect_imb(
 inspect_plot(
   ttd = list("ram.csv" = ttd3[[3]]), 
   plots = "imb")
-#> INFO [2026-12-04 17:19:03] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:19:03] Beginning plot type 'imb'
+#> INFO [2026-12-10 05:15:41] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:41] Beginning plot type 'imb'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-43-1.png)
 
-    #> SUCCESS [2026-12-04 17:19:03] Completed plot type 'imb'
-    #> SUCCESS [2026-12-04 17:19:03] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:42] Completed plot type 'imb'
+    #> SUCCESS [2026-12-10 05:15:42] inspect_plot(): all requested plots finished
     #> NULL
     # ... for all datasets in ttd list
 
@@ -1048,10 +1048,10 @@ column.
 inspect_plot(
   ttd = list("agencies.csv" = ttd2[[1]]), 
   plots = "num")
-#> INFO [2026-12-04 17:19:05] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:19:05] Beginning plot type 'num'
-#> SUCCESS [2026-12-04 17:19:05] Completed plot type 'num'
-#> SUCCESS [2026-12-04 17:19:05] inspect_plot(): all requested plots finished
+#> INFO [2026-12-10 05:15:43] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:43] Beginning plot type 'num'
+#> SUCCESS [2026-12-10 05:15:43] Completed plot type 'num'
+#> SUCCESS [2026-12-10 05:15:43] inspect_plot(): all requested plots finished
 #> NULL
 ```
 
@@ -1062,14 +1062,14 @@ It will work if the list has two numeric columns:
 inspect_plot(
   ttd = list("launches.csv" = ttd2[[2]]), 
   plots = "num")
-#> INFO [2026-12-04 17:19:05] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:19:05] Beginning plot type 'num'
+#> INFO [2026-12-10 05:15:43] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:43] Beginning plot type 'num'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-47-1.png)
 
-    #> SUCCESS [2026-12-04 17:19:05] Completed plot type 'num'
-    #> SUCCESS [2026-12-04 17:19:05] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:43] Completed plot type 'num'
+    #> SUCCESS [2026-12-10 05:15:43] inspect_plot(): all requested plots finished
     #> NULL
 
 #### `if (length(ttd) == 2)`
@@ -1101,14 +1101,14 @@ inspect_plot(
   "agencies.csv" = ttd2[[1]],
   "launches.csv" = ttd2[[2]]),
   plots = "num")
-#> INFO [2026-12-04 17:19:08] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:19:08] Beginning plot type 'num'
+#> INFO [2026-12-10 05:15:45] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:45] Beginning plot type 'num'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-49-1.png)
 
-    #> SUCCESS [2026-12-04 17:19:09] Completed plot type 'num'
-    #> SUCCESS [2026-12-04 17:19:09] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:45] Completed plot type 'num'
+    #> SUCCESS [2026-12-10 05:15:45] inspect_plot(): all requested plots finished
     #> NULL
 
 - if there is only one numeric column, run the code above on the dataset
@@ -1136,14 +1136,14 @@ inspectdf::inspect_num(
 inspect_plot(
   ttd = list("cpu.csv" = ttd3[[1]]), 
   plots = "num")
-#> INFO [2026-12-04 17:19:12] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:19:12] Beginning plot type 'num'
+#> INFO [2026-12-10 05:15:47] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:47] Beginning plot type 'num'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-51-1.png)
 
-    #> SUCCESS [2026-12-04 17:19:12] Completed plot type 'num'
-    #> SUCCESS [2026-12-04 17:19:12] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:48] Completed plot type 'num'
+    #> SUCCESS [2026-12-10 05:15:48] inspect_plot(): all requested plots finished
     #> NULL
 
 ``` r
@@ -1164,14 +1164,14 @@ inspectdf::inspect_num(
 inspect_plot(
   ttd = list("gpu.csv" = ttd3[[2]]), 
   plots = "num")
-#> INFO [2026-12-04 17:19:14] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:19:14] Beginning plot type 'num'
+#> INFO [2026-12-10 05:15:49] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:49] Beginning plot type 'num'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-53-1.png)
 
-    #> SUCCESS [2026-12-04 17:19:15] Completed plot type 'num'
-    #> SUCCESS [2026-12-04 17:19:15] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:50] Completed plot type 'num'
+    #> SUCCESS [2026-12-10 05:15:50] inspect_plot(): all requested plots finished
     #> NULL
 
 ``` r
@@ -1197,14 +1197,14 @@ inspectdf::inspect_num(
 inspect_plot(
   ttd = list("ram.csv" = ttd3[[3]]), 
   plots = "num")
-#> INFO [2026-12-04 17:19:17] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:19:17] Beginning plot type 'num'
+#> INFO [2026-12-10 05:15:51] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:51] Beginning plot type 'num'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-55-1.png)
 
-    #> SUCCESS [2026-12-04 17:19:18] Completed plot type 'num'
-    #> SUCCESS [2026-12-04 17:19:18] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:52] Completed plot type 'num'
+    #> SUCCESS [2026-12-10 05:15:52] inspect_plot(): all requested plots finished
     #> NULL
 
 ### inspect_cat()
@@ -1232,14 +1232,14 @@ inspectdf::inspect_cat(
 inspect_plot(
   ttd = list("netflix_titles.csv" = ttd[[1]]),
   plots = "cat")
-#> INFO [2026-12-04 17:19:19] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:19:19] Beginning plot type 'cat'
+#> INFO [2026-12-10 05:15:52] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:52] Beginning plot type 'cat'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-57-1.png)
 
-    #> SUCCESS [2026-12-04 17:19:21] Completed plot type 'cat'
-    #> SUCCESS [2026-12-04 17:19:21] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:54] Completed plot type 'cat'
+    #> SUCCESS [2026-12-10 05:15:54] inspect_plot(): all requested plots finished
     #> NULL
 
 #### `if (length(ttd) == 2)`
@@ -1286,14 +1286,14 @@ inspect_plot(
     "launches.csv" = ttd2[[2]][intersecting_columns]
     ), 
   plots = "cat")
-#> INFO [2026-12-04 17:19:22] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:19:22] Beginning plot type 'cat'
+#> INFO [2026-12-10 05:15:55] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:55] Beginning plot type 'cat'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-61-1.png)
 
-    #> SUCCESS [2026-12-04 17:19:23] Completed plot type 'cat'
-    #> SUCCESS [2026-12-04 17:19:23] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:56] Completed plot type 'cat'
+    #> SUCCESS [2026-12-10 05:15:56] inspect_plot(): all requested plots finished
     #> NULL
 
 - if there aren’t any intersecting categorical columns, run the
@@ -1314,14 +1314,14 @@ inspectdf::inspect_cat(
 inspect_plot(
   ttd = list("netflix_titles.csv" = ttd[[1]]), 
   plots = "cat")
-#> INFO [2026-12-04 17:19:24] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:19:24] Beginning plot type 'cat'
+#> INFO [2026-12-10 05:15:56] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:56] Beginning plot type 'cat'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-63-1.png)
 
-    #> SUCCESS [2026-12-04 17:19:25] Completed plot type 'cat'
-    #> SUCCESS [2026-12-04 17:19:25] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:58] Completed plot type 'cat'
+    #> SUCCESS [2026-12-10 05:15:58] inspect_plot(): all requested plots finished
     #> NULL
 
 #### `if (length(ttd) >= 3)`
@@ -1343,12 +1343,12 @@ inspectdf::inspect_cat(
 inspect_plot(
   ttd = list("colors.csv.gz" = ttd_many[[1]]), 
   plots = "cat")
-#> INFO [2026-12-04 17:19:26] inspect_plot(): starting analysis
-#> INFO [2026-12-04 17:19:26] Beginning plot type 'cat'
+#> INFO [2026-12-10 05:15:59] inspect_plot(): starting analysis
+#> INFO [2026-12-10 05:15:59] Beginning plot type 'cat'
 ```
 
 ![](graphs_files/figure-html/unnamed-chunk-65-1.png)
 
-    #> SUCCESS [2026-12-04 17:19:27] Completed plot type 'cat'
-    #> SUCCESS [2026-12-04 17:19:27] inspect_plot(): all requested plots finished
+    #> SUCCESS [2026-12-10 05:15:59] Completed plot type 'cat'
+    #> SUCCESS [2026-12-10 05:15:59] inspect_plot(): all requested plots finished
     #> NULL

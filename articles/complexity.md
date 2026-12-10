@@ -57,13 +57,13 @@ Any function or R6 class whose name never appears in a file under
 `tests/` is listed below.
 
 - `check_ttd_log_cols`
-- `check_ttd_cat_cols`
 - `check_ttd_date_cols`
 - `check_ttd_list_cols`
+- `check_ttd_cat_cols`
 - `.guess_encoding`
+- `check_ttd_num_cols`
 - `ctr`
 - `mod_list_ui`
-- `check_ttd_num_cols`
 - `test_title_cleaning`
 - `test_logger`
 
