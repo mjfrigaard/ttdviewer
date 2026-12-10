@@ -1,12 +1,8 @@
 ---
 title: "App"
-output: 
-  rmarkdown::html_vignette:
-    toc: true
-    toc_depth: 4
 vignette: >
   %\VignetteIndexEntry{App}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 

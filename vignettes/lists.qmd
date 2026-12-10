@@ -1,9 +1,8 @@
 ---
 title: "Lists"
-output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{Lists}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 

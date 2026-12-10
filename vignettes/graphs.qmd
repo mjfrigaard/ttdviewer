@@ -1,12 +1,8 @@
 ---
 title: "Graphs"
-output: 
-  rmarkdown::html_vignette:
-    toc: true 
-    toc_depth: 4
 vignette: >
   %\VignetteIndexEntry{Graphs}
-  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 ---
 
