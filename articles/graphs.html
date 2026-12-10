@@ -13,7 +13,9 @@
 <link href="../deps/IBM_Plex_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><script src="../extra.js"></script><meta property="og:title" content="Graphs">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="graphs_files/libs/quarto-html/popper.min.js"></script><script src="graphs_files/libs/quarto-html/tippy.umd.min.js"></script><link href="graphs_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="graphs_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><script src="../extra.js"></script><meta property="og:title" content="Graphs">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -62,51 +64,50 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Graphs</h1>
-            
-      
 
-      <div class="d-none name"><code>graphs.Rmd</code></div>
+
+
+
+
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+
+
+
+
+
+    <div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mjfrigaard.github.io/ttdviewer/">ttdviewer</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://alastairrushworth.github.io/inspectdf/" class="external-link">inspectdf</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyr.tidyverse.org" class="external-link">tidyr</a></span><span class="op">)</span></span></code></pre></div>
-<p>Below are examples of the data visualizations using
-<code>inspectdf</code> in the Shiny app.</p>
-<div class="section level2">
-<h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
+</div>
+<p>Below are examples of the data visualizations using <code>inspectdf</code> in the Shiny app.</p>
+<section class="level2"><h2 id="data">Data<a class="anchor" aria-label="anchor" href="#data"></a>
 </h2>
-<p>We’ll need data to demonstrate how the <code><a href="../reference/inspect_plot.html">inspect_plot()</a></code>
-function works. We’ll use the <code><a href="../reference/load_tt_data.html">load_tt_data()</a></code> function to
-collect four lists of data from the <a href="https://github.com/rfordatascience/tidytuesday" class="external-link">TidyTuesday</a>
-repo.</p>
+<p>We’ll need data to demonstrate how the <code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> function works. We’ll use the <code><a href="../reference/load_tt_data.html">load_tt_data()</a></code> function to collect four lists of data from the <a href="https://github.com/rfordatascience/tidytuesday" class="external-link">TidyTuesday</a> repo.</p>
 <p><code>"Netflix Titles"</code> has a single dataset:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ttd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_tt_data.html">load_tt_data</a></span><span class="op">(</span><span class="st">"Netflix Titles"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:41] Starting import for netflix_titles.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2021/2021-04-20/netflix_titles.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:41] Successfully loaded netflix_titles.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:07] Starting import for netflix_titles.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2021/2021-04-20/netflix_titles.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:08] Successfully loaded netflix_titles.csv</span></span>
 <span><span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span>.x <span class="op">=</span> <span class="va">ttd</span>, .f <span class="op">=</span> <span class="va">attr</span>, <span class="st">"clean_title"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $netflix_titles.csv</span></span>
 <span><span class="co">#&gt; [1] "netflix_titles"</span></span>
 <span><span class="co"># for a list with two datasets, we'll use the `"Space Launches"` data</span></span>
 <span><span class="va">ttd2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_tt_data.html">load_tt_data</a></span><span class="op">(</span><span class="st">"Space Launches"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:41] Starting import for agencies.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/agencies.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:42] Successfully loaded agencies.csv</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:42] Starting import for launches.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/launches.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:42] Successfully loaded launches.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:08] Starting import for agencies.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/agencies.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:08] Successfully loaded agencies.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:08] Starting import for launches.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/launches.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:08] Successfully loaded launches.csv</span></span>
 <span><span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span>.x <span class="op">=</span> <span class="va">ttd2</span>, .f <span class="op">=</span> <span class="va">attr</span>, <span class="st">"clean_title"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $agencies.csv</span></span>
 <span><span class="co">#&gt; [1] "space_launches"</span></span>
@@ -115,12 +116,12 @@ repo.</p>
 <span><span class="co">#&gt; [1] "space_launches"</span></span>
 <span><span class="co"># "Moore's Law" contains three datasets</span></span>
 <span><span class="va">ttd3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_tt_data.html">load_tt_data</a></span><span class="op">(</span><span class="st">"Moore’s Law"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:42] Starting import for cpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/cpu.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:42] Successfully loaded cpu.csv</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:42] Starting import for gpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/gpu.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:42] Successfully loaded gpu.csv</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:42] Starting import for ram.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/ram.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:42] Successfully loaded ram.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:08] Starting import for cpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/cpu.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:08] Successfully loaded cpu.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:08] Starting import for gpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/gpu.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:08] Successfully loaded gpu.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:08] Starting import for ram.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/ram.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:08] Successfully loaded ram.csv</span></span>
 <span><span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span>.x <span class="op">=</span> <span class="va">ttd3</span>, .f <span class="op">=</span> <span class="va">attr</span>, <span class="st">"clean_title"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $cpu.csv</span></span>
 <span><span class="co">#&gt; [1] "moores_law"</span></span>
@@ -133,30 +134,30 @@ repo.</p>
 <span><span class="co"># finally, we'll download the "LEGO database" data with 12 datasets into the</span></span>
 <span><span class="co"># ttd_many list:</span></span>
 <span><span class="va">ttd_many</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_tt_data.html">load_tt_data</a></span><span class="op">(</span><span class="st">"LEGO database"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:42] Starting import for colors.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/colors.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:43] Successfully loaded colors.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:43] Starting import for elements.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/elements.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:43] Successfully loaded elements.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:43] Starting import for inventories.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventories.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:43] Successfully loaded inventories.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:43] Starting import for inventory_minifigs.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_minifigs.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:43] Successfully loaded inventory_minifigs.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:43] Starting import for inventory_parts.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_parts.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:43] Successfully loaded inventory_parts.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:44] Starting import for inventory_sets.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_sets.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:44] Successfully loaded inventory_sets.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:44] Starting import for minifigs.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/minifigs.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:44] Successfully loaded minifigs.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:44] Starting import for part_categories.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/part_categories.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:44] Successfully loaded part_categories.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:44] Starting import for part_relationships.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/part_relationships.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:44] Successfully loaded part_relationships.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:44] Starting import for parts.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/parts.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:44] Successfully loaded parts.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:44] Starting import for sets.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/sets.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:44] Successfully loaded sets.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:44] Starting import for themes.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/themes.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:44] Successfully loaded themes.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:08] Starting import for colors.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/colors.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:08] Successfully loaded colors.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:08] Starting import for elements.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/elements.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:08] Successfully loaded elements.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:08] Starting import for inventories.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventories.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:08] Successfully loaded inventories.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:09] Starting import for inventory_minifigs.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_minifigs.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:09] Successfully loaded inventory_minifigs.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:09] Starting import for inventory_parts.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_parts.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:09] Successfully loaded inventory_parts.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:10] Starting import for inventory_sets.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_sets.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:10] Successfully loaded inventory_sets.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:10] Starting import for minifigs.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/minifigs.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:10] Successfully loaded minifigs.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:10] Starting import for part_categories.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/part_categories.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:10] Successfully loaded part_categories.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:10] Starting import for part_relationships.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/part_relationships.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:10] Successfully loaded part_relationships.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:10] Starting import for parts.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/parts.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:10] Successfully loaded parts.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:10] Starting import for sets.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/sets.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:10] Successfully loaded sets.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:10] Starting import for themes.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/themes.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:10] Successfully loaded themes.csv.gz</span></span>
 <span><span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span>.x <span class="op">=</span> <span class="va">ttd_many</span>, .f <span class="op">=</span> <span class="va">attr</span>, <span class="st">"clean_title"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $colors.csv.gz</span></span>
 <span><span class="co">#&gt; [1] "lego_database"</span></span>
@@ -194,25 +195,22 @@ repo.</p>
 <span><span class="co">#&gt; $themes.csv.gz</span></span>
 <span><span class="co">#&gt; [1] "lego_database"</span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="utility-functions">Utility functions<a class="anchor" aria-label="anchor" href="#utility-functions"></a>
+</section><section class="level2"><h2 id="utility-functions">Utility functions<a class="anchor" aria-label="anchor" href="#utility-functions"></a>
 </h2>
-<p>The <code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> function has the following utility
-functions:</p>
-<div class="section level3">
-<h3 id="check-length">Check length<a class="anchor" aria-label="anchor" href="#check-length"></a>
+<p>The <code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> function has the following utility functions:</p>
+<section class="level3"><h3 id="check-length">Check length<a class="anchor" aria-label="anchor" href="#check-length"></a>
 </h3>
-<p>Check the length of the <code>ttd3</code> list with
-<code><a href="../reference/ttd_length.html">ttd_length()</a></code>:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p>Check the length of the <code>ttd3</code> list with <code><a href="../reference/ttd_length.html">ttd_length()</a></code>:</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/ttd_length.html">ttd_length</a></span><span class="op">(</span>ttd <span class="op">=</span> <span class="va">ttd3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 3</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="check-numeric-columns">Check numeric columns<a class="anchor" aria-label="anchor" href="#check-numeric-columns"></a>
+</section><section class="level3"><h3 id="check-numeric-columns">Check numeric columns<a class="anchor" aria-label="anchor" href="#check-numeric-columns"></a>
 </h3>
 <p>Check if datasets have numerical columns:</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/check_ttd_num_cols.html">check_ttd_num_cols</a></span><span class="op">(</span>ttd <span class="op">=</span> <span class="va">ttd3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $cpu.csv</span></span>
 <span><span class="co">#&gt; [1] "transistor_count"     "date_of_introduction" "process"             </span></span>
@@ -225,15 +223,14 @@ functions:</p>
 <span><span class="co">#&gt; $ram.csv</span></span>
 <span><span class="co">#&gt; [1] "capacity_bits"        "transistor_count"     "date_of_introduction"</span></span>
 <span><span class="co">#&gt; [4] "process"              "area"</span></span></code></pre></div>
+</div>
 <ul>
 <li>If so, do they have two or more?</li>
-</ul>
-</div>
-<div class="section level3">
-<h3 id="check-categorical-columns">Check categorical columns<a class="anchor" aria-label="anchor" href="#check-categorical-columns"></a>
+</ul></section><section class="level3"><h3 id="check-categorical-columns">Check categorical columns<a class="anchor" aria-label="anchor" href="#check-categorical-columns"></a>
 </h3>
 <p>Check if datasets have categorical (character) columns:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/check_ttd_cat_cols.html">check_ttd_cat_cols</a></span><span class="op">(</span><span class="va">ttd3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $cpu.csv</span></span>
 <span><span class="co">#&gt; [1] "processor" "designer" </span></span>
@@ -245,11 +242,11 @@ functions:</p>
 <span><span class="co">#&gt; [1] "chip_name"      "bit_units"      "ram_type"       "manufacturer_s"</span></span>
 <span><span class="co">#&gt; [5] "ref"</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="check-list-columns">Check list columns<a class="anchor" aria-label="anchor" href="#check-list-columns"></a>
+</section><section class="level3"><h3 id="check-list-columns">Check list columns<a class="anchor" aria-label="anchor" href="#check-list-columns"></a>
 </h3>
 <p>Check list columns:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/check_ttd_list_cols.html">check_ttd_list_cols</a></span><span class="op">(</span><span class="va">ttd3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $cpu.csv</span></span>
 <span><span class="co">#&gt; [1] 0</span></span>
@@ -260,11 +257,11 @@ functions:</p>
 <span><span class="co">#&gt; $ram.csv</span></span>
 <span><span class="co">#&gt; [1] 0</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="check-logical-columns">Check logical columns<a class="anchor" aria-label="anchor" href="#check-logical-columns"></a>
+</section><section class="level3"><h3 id="check-logical-columns">Check logical columns<a class="anchor" aria-label="anchor" href="#check-logical-columns"></a>
 </h3>
 <p>Check logical columns:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/check_ttd_log_cols.html">check_ttd_log_cols</a></span><span class="op">(</span><span class="va">ttd3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $cpu.csv</span></span>
 <span><span class="co">#&gt; [1] 0</span></span>
@@ -275,11 +272,11 @@ functions:</p>
 <span><span class="co">#&gt; $ram.csv</span></span>
 <span><span class="co">#&gt; [1] 0</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="check-date-columns">Check date columns<a class="anchor" aria-label="anchor" href="#check-date-columns"></a>
+</section><section class="level3"><h3 id="check-date-columns">Check date columns<a class="anchor" aria-label="anchor" href="#check-date-columns"></a>
 </h3>
 <p>Check date columns:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/check_ttd_date_cols.html">check_ttd_date_cols</a></span><span class="op">(</span><span class="va">ttd3</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $cpu.csv</span></span>
 <span><span class="co">#&gt; [1] 0</span></span>
@@ -290,323 +287,429 @@ functions:</p>
 <span><span class="co">#&gt; $ram.csv</span></span>
 <span><span class="co">#&gt; [1] 0</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="check_col_types">check_col_types()<a class="anchor" aria-label="anchor" href="#check_col_types"></a>
+</section><section class="level3"><h3 id="check_col_types">check_col_types()<a class="anchor" aria-label="anchor" href="#check_col_types"></a>
 </h3>
 <p>These are wrapped in the <code><a href="../reference/check_col_types.html">check_col_types()</a></code> function:</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span> <span class="co"># check the</span></span>
 <span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="../reference/check_col_types.html">check_col_types</a></span><span class="op">(</span>ttd <span class="op">=</span> <span class="va">ttd3</span>, type <span class="op">=</span> <span class="st">"cat"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="../reference/check_ttd_cat_cols.html">check_ttd_cat_cols</a></span><span class="op">(</span><span class="va">ttd3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="../reference/check_col_types.html">check_col_types</a></span><span class="op">(</span>ttd <span class="op">=</span> <span class="va">ttd3</span>, type <span class="op">=</span> <span class="st">"date"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="../reference/check_ttd_date_cols.html">check_ttd_date_cols</a></span><span class="op">(</span><span class="va">ttd3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="../reference/check_col_types.html">check_col_types</a></span><span class="op">(</span>ttd <span class="op">=</span> <span class="va">ttd3</span>, type <span class="op">=</span> <span class="st">"log"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="../reference/check_ttd_log_cols.html">check_ttd_log_cols</a></span><span class="op">(</span><span class="va">ttd3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/identical.html" class="external-link">identical</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="../reference/check_col_types.html">check_col_types</a></span><span class="op">(</span>ttd <span class="op">=</span> <span class="va">ttd3</span>, type <span class="op">=</span> <span class="st">"num"</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="../reference/check_ttd_num_cols.html">check_ttd_num_cols</a></span><span class="op">(</span><span class="va">ttd3</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+</div>
 <p>The functions above allow us to collect the following:</p>
-<ol style="list-style-type: decimal">
+<ol type="1">
 <li>Determine the number of datasets in the <code>ttd</code> list<br>
 </li>
-<li>Determine the name of the datasets in the <code>ttd</code>
-list<br>
+<li>Determine the name of the datasets in the <code>ttd</code> list<br>
 </li>
-<li>Determine the number of numerical columns in each dataset in the
-<code>ttd</code> list<br>
+<li>Determine the number of numerical columns in each dataset in the <code>ttd</code> list<br>
 </li>
-<li>Determine the names of any intersecting numerical columns in each
-dataset in the <code>ttd</code> list<br>
+<li>Determine the names of any intersecting numerical columns in each dataset in the <code>ttd</code> list<br>
 </li>
-<li>Determine the number of categorical columns in each dataset in the
-<code>ttd</code> list<br>
+<li>Determine the number of categorical columns in each dataset in the <code>ttd</code> list<br>
 </li>
-<li>Determine the names of any intersecting categorical columns in each
-dataset in the <code>ttd</code> list<br>
+<li>Determine the names of any intersecting categorical columns in each dataset in the <code>ttd</code> list<br>
 </li>
-<li>Determine the number of logical columns in each dataset in the
-<code>ttd</code> list<br>
+<li>Determine the number of logical columns in each dataset in the <code>ttd</code> list<br>
 </li>
-<li>Determine the number of date columns in each dataset in the
-<code>ttd</code> list<br>
+<li>Determine the number of date columns in each dataset in the <code>ttd</code> list<br>
 </li>
-<li>Determine the names of any date columns in each dataset in the
-<code>ttd</code> list<br>
+<li>Determine the names of any date columns in each dataset in the <code>ttd</code> list<br>
 </li>
-<li>Determine the number of list columns in each dataset in the
-<code>ttd</code> list<br>
+<li>Determine the number of list columns in each dataset in the <code>ttd</code> list<br>
 </li>
-<li>Determine the names of any list columns in each dataset in the
-<code>ttd</code> list</li>
-</ol>
-</div>
-</div>
-<div class="section level2">
-<h2 id="function-logic">Function logic<a class="anchor" aria-label="anchor" href="#function-logic"></a>
+<li>Determine the names of any list columns in each dataset in the <code>ttd</code> list</li>
+</ol></section></section><section class="level2"><h2 id="function-logic">Function logic<a class="anchor" aria-label="anchor" href="#function-logic"></a>
 </h2>
-<p>Using the functions above, write the custom
-<code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> function and have it adhere to the following
-rules:</p>
-<div class="section level3">
-<h3 id="inspect_types">inspect_types()<a class="anchor" aria-label="anchor" href="#inspect_types"></a>
+<p>Using the functions above, write the custom <code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> function and have it adhere to the following rules:</p>
+<section class="level3"><h3 id="inspect_types">inspect_types()<a class="anchor" aria-label="anchor" href="#inspect_types"></a>
 </h3>
-<div class="section level4">
-<h4 id="if-lengthttd-1">
+<section class="level4"><h4 id="if-lengthttd-1">
 <code>if (length(ttd) == 1)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-1"></a>
 </h4>
 <p>If one dataset in <code>ttd</code>:</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_types.html" class="external-link">inspect_types</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-1-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-1-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span>ttd <span class="op">=</span> </span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"agencies.csv"</span> <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"types"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:46] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:46] Beginning plot type 'types'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-2-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:46] Completed plot type 'types'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:46] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:12] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:12] Beginning plot type 'types'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-2-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:12] Completed plot type 'types'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:12] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
 </div>
-<div class="section level4">
-<h4 id="if-lengthttd-2">
+</section><section class="level4"><h4 id="if-lengthttd-2">
 <code>if (length(ttd) == 2)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-2"></a>
 </h4>
 <p>If two datasets in <code>ttd</code>:</p>
 <ul>
 <li><p>check for intersecting columns</p></li>
-<li><p>if columns intersect, store column names as
-<code>intersecting_columns</code></p></li>
+<li><p>if columns intersect, store column names as <code>intersecting_columns</code></p></li>
 </ul>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://generics.r-lib.org/reference/setops.html" class="external-link">intersect</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ttd2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">intersecting_columns</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/setops.html" class="external-link">intersect</a></span><span class="op">(</span></span>
 <span>  x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ttd2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
+</div>
 <ul>
-<li>Then use <code>intersecting_columns</code> to subset
-<code>ttd</code> for the <code><a href="https://alastairrushworth.com/inspectdf/reference/inspect_cat.html" class="external-link">inspect_cat()</a></code> function:</li>
+<li>Then use <code>intersecting_columns</code> to subset <code>ttd</code> for the <code><a href="https://alastairrushworth.com/inspectdf/reference/inspect_cat.html" class="external-link">inspect_cat()</a></code> function:</li>
 </ul>
-<div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_types.html" class="external-link">inspect_types</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="va">intersecting_columns</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="va">intersecting_columns</span><span class="op">]</span>,</span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-4-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-4-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
 </div>
-<div class="section level4">
-<h4 id="if-lengthttd-3">
+</div>
+</div>
+</section><section class="level4"><h4 id="if-lengthttd-3">
 <code>if (length(ttd) &gt;= 3)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-3"></a>
 </h4>
 <p>If more than two datasets in <code>ttd</code>:</p>
-<div class="sourceCode" id="cb18"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_types.html" class="external-link">inspect_types</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-5-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb19"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-5-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"cpu.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>  plots <span class="op">=</span> <span class="st">"types"</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:49] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:49] Beginning plot type 'types'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-6-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:49] Completed plot type 'types'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:49] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:15] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:15] Beginning plot type 'types'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-6-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:15] Completed plot type 'types'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:15] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
-<div class="sourceCode" id="cb21"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb21"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_types.html" class="external-link">inspect_types</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-7-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb22"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-7-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb22"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"gpu.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"types"</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:51] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:51] Beginning plot type 'types'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-8-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:51] Completed plot type 'types'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:51] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:18] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:18] Beginning plot type 'types'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-8-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:18] Completed plot type 'types'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:18] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
-<div class="sourceCode" id="cb24"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_types.html" class="external-link">inspect_types</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-9-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb25"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-9-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"ram.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"types"</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:53] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:53] Beginning plot type 'types'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-10-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:54] Completed plot type 'types'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:54] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:20] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:20] Beginning plot type 'types'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-10-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:20] Completed plot type 'types'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:20] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
 </div>
-</div>
-<div class="section level3">
-<h3 id="inspect_mem">inspect_mem()<a class="anchor" aria-label="anchor" href="#inspect_mem"></a>
+</section></section><section class="level3"><h3 id="inspect_mem">inspect_mem()<a class="anchor" aria-label="anchor" href="#inspect_mem"></a>
 </h3>
-<div class="section level4">
-<h4 id="if-lengthttd-1-1">
+<section class="level4"><h4 id="if-lengthttd-1-1">
 <code>if (length(ttd) == 1)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-1-1"></a>
 </h4>
 <p>If one dataset in <code>ttd</code>:</p>
-<div class="sourceCode" id="cb27"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb27"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_mem.html" class="external-link">inspect_mem</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-11-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb28"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-11-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"netflix_titles.csv"</span> <span class="op">=</span> <span class="va">ttd</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"mem"</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:56] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:56] Beginning plot type 'mem'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-12-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:56] Completed plot type 'mem'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:56] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:22] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:22] Beginning plot type 'mem'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-12-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:23] Completed plot type 'mem'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:23] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
 </div>
-<div class="section level4">
-<h4 id="if-lengthttd-2-1">
+</section><section class="level4"><h4 id="if-lengthttd-2-1">
 <code>if (length(ttd) == 2)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-2-1"></a>
 </h4>
 <p>If two datasets in <code>ttd</code>:</p>
-<div class="sourceCode" id="cb30"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_mem.html" class="external-link">inspect_mem</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>, </span>
 <span>  df2 <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-13-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb31"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-13-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    <span class="st">"agencies.csv"</span> <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>    <span class="st">"launches.csv"</span> <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span>
 <span>    <span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"mem"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:58] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:20:58] Beginning plot type 'mem'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-14-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:59] Completed plot type 'mem'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:20:59] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:25] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:25] Beginning plot type 'mem'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-14-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:26] Completed plot type 'mem'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:26] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
 </div>
-<div class="section level4">
-<h4 id="if-lengthttd-3-1">
+</section><section class="level4"><h4 id="if-lengthttd-3-1">
 <code>if (length(ttd) &gt;= 3)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-3-1"></a>
 </h4>
 <p>If more than two datasets in <code>ttd</code>:</p>
-<div class="sourceCode" id="cb33"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb33"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_mem.html" class="external-link">inspect_mem</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-15-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb34"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-15-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb34"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"cpu.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"mem"</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:01] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:01] Beginning plot type 'mem'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-16-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:01] Completed plot type 'mem'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:01] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:28] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:28] Beginning plot type 'mem'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-16-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:28] Completed plot type 'mem'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:28] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
-<div class="sourceCode" id="cb36"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb36"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_mem.html" class="external-link">inspect_mem</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-17-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb37"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-17-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb37"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"gpu.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"mem"</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:02] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:02] Beginning plot type 'mem'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-18-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:03] Completed plot type 'mem'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:03] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:30] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:30] Beginning plot type 'mem'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-18-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:31] Completed plot type 'mem'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:31] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
-<div class="sourceCode" id="cb39"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb39"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_mem.html" class="external-link">inspect_mem</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-19-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb40"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-19-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb40"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ... for all datasets in ttd list</span></span></code></pre></div>
-<div class="sourceCode" id="cb41"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb41"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"ram.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"mem"</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:04] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:04] Beginning plot type 'mem'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-20-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:04] Completed plot type 'mem'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:04] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:33] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:33] Beginning plot type 'mem'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-20-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:33] Completed plot type 'mem'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:33] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
 </div>
-</div>
-<div class="section level3">
-<h3 id="inspect_cor">inspect_cor()<a class="anchor" aria-label="anchor" href="#inspect_cor"></a>
+</section></section><section class="level3"><h3 id="inspect_cor">inspect_cor()<a class="anchor" aria-label="anchor" href="#inspect_cor"></a>
 </h3>
-<div class="section level4">
-<h4 id="if-lengthttd-1-2">
+<section class="level4"><h4 id="if-lengthttd-1-2">
 <code>if (length(ttd) == 1)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-1-2"></a>
 </h4>
 <p>If one dataset in <code>ttd</code>:</p>
 <ul>
-<li>check if there are at least 2 numeric columns in the datasets in the
-<code>ttd</code> list
+<li>check if there are at least 2 numeric columns in the datasets in the <code>ttd</code> list
 <ul>
 <li>Plot the dataset with at least two numeric columns</li>
 </ul>
 </li>
 </ul>
-<div class="sourceCode" id="cb43"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb43"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="../reference/ttd_length.html">ttd_length</a></span><span class="op">(</span><span class="va">ttd2</span><span class="op">)</span> <span class="op">==</span> <span class="fl">2</span><span class="op">)</span> <span class="op">{</span> <span class="co"># check for two datasets</span></span>
 <span>  <span class="co"># check for two numerical columns in ttd[[1]]</span></span>
 <span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="../reference/check_ttd_num_cols.html">check_ttd_num_cols</a></span><span class="op">(</span>ttd <span class="op">=</span> <span class="va">ttd2</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span> <span class="op">==</span> <span class="fl">2</span><span class="op">)</span> <span class="op">{</span></span>
@@ -634,38 +737,51 @@ rules:</p>
 <span>    <span class="fu"><a href="../reference/logr_msg.html">logr_msg</a></span><span class="op">(</span><span class="st">"Error"</span>, level <span class="op">=</span> <span class="st">"INFO"</span><span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-21-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb44"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-21-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb44"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    <span class="st">"launches.csv"</span> <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span>
 <span>    <span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"cor"</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:06] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:06] Beginning plot type 'cor'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-22-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:06] Completed plot type 'cor'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:06] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:35] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:35] Beginning plot type 'cor'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-22-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:35] Completed plot type 'cor'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:35] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
 </div>
-<div class="section level4">
-<h4 id="if-lengthttd-2-2">
+</section><section class="level4"><h4 id="if-lengthttd-2-2">
 <code>if (length(ttd) == 2)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-2-2"></a>
 </h4>
 <p>If two datasets in <code>ttd</code>:</p>
 <ul>
-<li>check if there is at least 1 numeric column in each dataset from the
-<code>ttd</code> list</li>
+<li>check if there is at least 1 numeric column in each dataset from the <code>ttd</code> list</li>
 </ul>
-<div class="sourceCode" id="cb46"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb46"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/check_col_types.html">check_col_types</a></span><span class="op">(</span><span class="va">ttd2</span>, type <span class="op">=</span> <span class="st">"num"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $agencies.csv</span></span>
 <span><span class="co">#&gt; [1] "count"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $launches.csv</span></span>
 <span><span class="co">#&gt; [1] "JD"          "launch_year"</span></span></code></pre></div>
-<div class="sourceCode" id="cb47"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb47"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/check_col_types.html">check_col_types</a></span><span class="op">(</span><span class="va">ttd3</span>, type <span class="op">=</span> <span class="st">"num"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $cpu.csv</span></span>
 <span><span class="co">#&gt; [1] "transistor_count"     "date_of_introduction" "process"             </span></span>
@@ -678,11 +794,12 @@ rules:</p>
 <span><span class="co">#&gt; $ram.csv</span></span>
 <span><span class="co">#&gt; [1] "capacity_bits"        "transistor_count"     "date_of_introduction"</span></span>
 <span><span class="co">#&gt; [4] "process"              "area"</span></span></code></pre></div>
+</div>
 <ul>
-<li>Run <code><a href="https://alastairrushworth.com/inspectdf/reference/inspect_cor.html" class="external-link">inspectdf::inspect_cor()</a></code>if at least one numerical
-column is in each dataset:</li>
+<li>Run <code><a href="https://alastairrushworth.com/inspectdf/reference/inspect_cor.html" class="external-link">inspectdf::inspect_cor()</a></code>if at least one numerical column is in each dataset:</li>
 </ul>
-<div class="sourceCode" id="cb48"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb48"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_cor.html" class="external-link">inspect_cor</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>,</span>
@@ -691,8 +808,15 @@ column is in each dataset:</li>
 <span>  alpha <span class="op">=</span> <span class="fl">0.05</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-25-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb49"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-25-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb49"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    <span class="st">"cpu.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
@@ -700,23 +824,27 @@ column is in each dataset:</li>
 <span>  <span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"cor"</span></span>
 <span>  <span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:08] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:08] Beginning plot type 'cor'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-26-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:08] Completed plot type 'cor'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:08] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:37] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:37] Beginning plot type 'cor'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-26-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:38] Completed plot type 'cor'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:38] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
 </div>
-<div class="section level4">
-<h4 id="if-lengthttd-3-2">
+</section><section class="level4"><h4 id="if-lengthttd-3-2">
 <code>if (length(ttd) &gt;= 3)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-3-2"></a>
 </h4>
 <p>If more than two datasets in <code>ttd</code>:</p>
 <ul>
-<li>check if there is at least 1 numeric column in each of the datasets
-from the <code>ttd</code> list:</li>
+<li>check if there is at least 1 numeric column in each of the datasets from the <code>ttd</code> list:</li>
 </ul>
-<div class="sourceCode" id="cb51"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb51"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/check_col_types.html">check_col_types</a></span><span class="op">(</span><span class="va">ttd3</span>, type <span class="op">=</span> <span class="st">"num"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $cpu.csv</span></span>
 <span><span class="co">#&gt; [1] "transistor_count"     "date_of_introduction" "process"             </span></span>
@@ -729,11 +857,12 @@ from the <code>ttd</code> list:</li>
 <span><span class="co">#&gt; $ram.csv</span></span>
 <span><span class="co">#&gt; [1] "capacity_bits"        "transistor_count"     "date_of_introduction"</span></span>
 <span><span class="co">#&gt; [4] "process"              "area"</span></span></code></pre></div>
+</div>
 <ul>
-<li>Run the following on all datasets with at least two numerical
-columns.</li>
+<li>Run the following on all datasets with at least two numerical columns.</li>
 </ul>
-<div class="sourceCode" id="cb52"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb52"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_cor.html" class="external-link">inspect_cor</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -742,18 +871,32 @@ columns.</li>
 <span>  alpha <span class="op">=</span> <span class="fl">0.05</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-28-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb53"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-28-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb53"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"cpu.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"cor"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:09] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:09] Beginning plot type 'cor'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-29-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:10] Completed plot type 'cor'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:10] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:40] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:40] Beginning plot type 'cor'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-29-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:40] Completed plot type 'cor'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:40] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
-<div class="sourceCode" id="cb55"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb55"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_cor.html" class="external-link">inspect_cor</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -762,18 +905,32 @@ columns.</li>
 <span>  alpha <span class="op">=</span> <span class="fl">0.05</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-30-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb56"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-30-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb56"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"gpu.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"cor"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:11] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:11] Beginning plot type 'cor'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-31-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:11] Completed plot type 'cor'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:11] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:42] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:42] Beginning plot type 'cor'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-31-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:42] Completed plot type 'cor'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:42] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
-<div class="sourceCode" id="cb58"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb58"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_cor.html" class="external-link">inspect_cor</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -782,159 +939,232 @@ columns.</li>
 <span>  alpha <span class="op">=</span> <span class="fl">0.05</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-32-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb59"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-32-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb59"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"ram.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"cor"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:13] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:13] Beginning plot type 'cor'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-33-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:13] Completed plot type 'cor'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:13] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:44] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:44] Beginning plot type 'cor'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-33-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:44] Completed plot type 'cor'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:44] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span>
 <span><span class="co"># for all other dataset in the list</span></span></code></pre>
 </div>
-</div>
-<div class="section level3">
-<h3 id="inspect_imb">inspect_imb()<a class="anchor" aria-label="anchor" href="#inspect_imb"></a>
+</section></section><section class="level3"><h3 id="inspect_imb">inspect_imb()<a class="anchor" aria-label="anchor" href="#inspect_imb"></a>
 </h3>
-<div class="section level4">
-<h4 id="if-lengthttd-1-3">
+<section class="level4"><h4 id="if-lengthttd-1-3">
 <code>if (length(ttd) == 1)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-1-3"></a>
 </h4>
 <p>If one dataset in <code>ttd</code>:</p>
-<div class="sourceCode" id="cb61"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb61"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_imb.html" class="external-link">inspect_imb</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  include_na <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-34-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb62"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-34-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb62"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"netflix_titles.csv"</span> <span class="op">=</span> <span class="va">ttd</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"imb"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:15] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:15] Beginning plot type 'imb'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-35-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:15] Completed plot type 'imb'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:15] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:47] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:47] Beginning plot type 'imb'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-35-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:47] Completed plot type 'imb'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:47] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
 </div>
-<div class="section level4">
-<h4 id="if-lengthttd-2-3">
+</section><section class="level4"><h4 id="if-lengthttd-2-3">
 <code>if (length(ttd) == 2)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-2-3"></a>
 </h4>
 <p>If two datasets in <code>ttd</code>:</p>
-<div class="sourceCode" id="cb64"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb64"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_imb.html" class="external-link">inspect_imb</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  include_na <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-36-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb65"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-36-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb65"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    <span class="st">"agencies.csv"</span> <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>    <span class="st">"launches.csv"</span> <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span></span>
 <span>    <span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"imb"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:17] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:17] Beginning plot type 'imb'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-37-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:18] Completed plot type 'imb'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:18] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:50] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:50] Beginning plot type 'imb'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-37-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:50] Completed plot type 'imb'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:50] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
 </div>
-<div class="section level4">
-<h4 id="if-lengthttd-3-3">
+</section><section class="level4"><h4 id="if-lengthttd-3-3">
 <code>if (length(ttd) &gt;= 3)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-3-3"></a>
 </h4>
 <p>If more than two datasets in <code>ttd</code>:</p>
-<div class="sourceCode" id="cb67"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb67"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_imb.html" class="external-link">inspect_imb</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  include_na <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-38-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb68"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-38-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb68"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"cpu.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"imb"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:19] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:19] Beginning plot type 'imb'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-39-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:19] Completed plot type 'imb'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:19] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:52] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:52] Beginning plot type 'imb'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-39-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:52] Completed plot type 'imb'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:52] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
-<div class="sourceCode" id="cb70"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb70"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_imb.html" class="external-link">inspect_imb</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  include_na <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-40-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb71"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-40-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb71"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"gpu.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"imb"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:21] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:21] Beginning plot type 'imb'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-41-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:21] Completed plot type 'imb'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:21] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:54] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:54] Beginning plot type 'imb'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-41-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:55] Completed plot type 'imb'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:55] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
-<div class="sourceCode" id="cb73"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb73"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_imb.html" class="external-link">inspect_imb</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  include_na <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-42-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb74"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-42-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb74"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"ram.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"imb"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:23] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:23] Beginning plot type 'imb'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-43-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:23] Completed plot type 'imb'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:23] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:57] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:57] Beginning plot type 'imb'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-43-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:57] Completed plot type 'imb'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:57] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span>
 <span><span class="co"># ... for all datasets in ttd list</span></span></code></pre>
 </div>
-</div>
-<div class="section level3">
-<h3 id="inspect_num">inspect_num()<a class="anchor" aria-label="anchor" href="#inspect_num"></a>
+</section></section><section class="level3"><h3 id="inspect_num">inspect_num()<a class="anchor" aria-label="anchor" href="#inspect_num"></a>
 </h3>
-<div class="section level4">
-<h4 id="if-lengthttd-1-4">
+<section class="level4"><h4 id="if-lengthttd-1-4">
 <code>if (length(ttd) == 1)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-1-4"></a>
 </h4>
 <p>If one dataset in <code>ttd</code>:</p>
 <ul>
-<li>check if there is at least 1 numeric column in the dataset in the
-<code>ttd</code> list</li>
+<li>check if there is at least 1 numeric column in the dataset in the <code>ttd</code> list</li>
 </ul>
-<div class="sourceCode" id="cb76"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb76"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/check_ttd_num_cols.html">check_ttd_num_cols</a></span><span class="op">(</span><span class="va">ttd2</span><span class="op">)</span></span>
 <span><span class="co">#&gt; $agencies.csv</span></span>
 <span><span class="co">#&gt; [1] "count"</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; $launches.csv</span></span>
 <span><span class="co">#&gt; [1] "JD"          "launch_year"</span></span></code></pre></div>
+</div>
 <ul>
 <li>if so, run:</li>
 </ul>
-<div class="sourceCode" id="cb77"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb77"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_num.html" class="external-link">inspect_num</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -942,45 +1172,57 @@ columns.</li>
 <span>  include_int <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-45-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<p><strong>BUG</strong>: <code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> doesn’t seem to
-identify when a list has a dataset with single numerical column.</p>
-<div class="sourceCode" id="cb78"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-45-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><strong>BUG</strong>: <code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> doesn’t seem to identify when a list has a dataset with single numerical column.</p>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb78"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"agencies.csv"</span> <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"num"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:24] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:24] Beginning plot type 'num'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:24] Completed plot type 'num'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:24] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:59] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:59] Beginning plot type 'num'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:59] Completed plot type 'num'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:59] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre></div>
+</div>
 <p>It will work if the list has two numeric columns:</p>
-<div class="sourceCode" id="cb79"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb79"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"launches.csv"</span> <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"num"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:24] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:24] Beginning plot type 'num'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-47-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:25] Completed plot type 'num'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:25] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:59] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:34:59] Beginning plot type 'num'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-47-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:59] Completed plot type 'num'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:59] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
 </div>
-<div class="section level4">
-<h4 id="if-lengthttd-2-4">
+</section><section class="level4"><h4 id="if-lengthttd-2-4">
 <code>if (length(ttd) == 2)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-2-4"></a>
 </h4>
 <p>If two datasets in <code>ttd</code>:</p>
 <ul>
 <li>
-<p>check if there is at least 1 numeric column in each of the two
-datasets in the <code>ttd</code> list</p>
+<p>check if there is at least 1 numeric column in each of the two datasets in the <code>ttd</code> list</p>
 <ul>
 <li>if so, run:</li>
 </ul>
 </li>
 </ul>
-<div class="sourceCode" id="cb81"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb81"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_num.html" class="external-link">inspect_num</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>,</span>
@@ -988,30 +1230,40 @@ datasets in the <code>ttd</code> list</p>
 <span>  include_int <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-48-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb82"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-48-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb82"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>  <span class="st">"agencies.csv"</span> <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  <span class="st">"launches.csv"</span> <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>  plots <span class="op">=</span> <span class="st">"num"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:27] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:27] Beginning plot type 'num'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-49-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:28] Completed plot type 'num'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:28] inspect_plot(): all requested plots finished</span></span>
-<span><span class="co">#&gt; NULL</span></span></code></pre>
-<ul>
-<li>if there is only one numeric column, run the code above on the
-dataset with the numeric column.</li>
-</ul>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:02] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:02] Beginning plot type 'num'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-49-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
 </div>
-<div class="section level4">
-<h4 id="if-lengthttd-3-4">
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:03] Completed plot type 'num'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:03] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; NULL</span></span></code></pre>
+</div>
+<ul>
+<li>if there is only one numeric column, run the code above on the dataset with the numeric column.</li>
+</ul></section><section class="level4"><h4 id="if-lengthttd-3-4">
 <code>if (length(ttd) &gt;= 3)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-3-4"></a>
 </h4>
 <p>If more than two datasets in <code>ttd</code>:</p>
-<div class="sourceCode" id="cb84"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb84"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_num.html" class="external-link">inspect_num</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -1019,18 +1271,32 @@ dataset with the numeric column.</li>
 <span>  include_int <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-50-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb85"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-50-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb85"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"cpu.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"num"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:30] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:30] Beginning plot type 'num'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-51-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:30] Completed plot type 'num'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:30] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:05] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:05] Beginning plot type 'num'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-51-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:06] Completed plot type 'num'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:06] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
-<div class="sourceCode" id="cb87"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb87"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_num.html" class="external-link">inspect_num</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -1038,18 +1304,32 @@ dataset with the numeric column.</li>
 <span>  include_int <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-52-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb88"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-52-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb88"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"gpu.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"num"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:32] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:32] Beginning plot type 'num'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-53-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:32] Completed plot type 'num'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:32] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:08] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:08] Beginning plot type 'num'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-53-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:09] Completed plot type 'num'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:09] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
-<div class="sourceCode" id="cb90"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb90"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_num.html" class="external-link">inspect_num</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -1057,65 +1337,80 @@ dataset with the numeric column.</li>
 <span>  include_int <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-54-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<div class="sourceCode" id="cb91"><pre class="downlit sourceCode r">
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-54-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<div class="sourceCode cell-code" id="cb91"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># ... for all datasets in ttd list</span></span></code></pre></div>
-<div class="sourceCode" id="cb92"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb92"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"ram.csv"</span> <span class="op">=</span> <span class="va">ttd3</span><span class="op">[[</span><span class="fl">3</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"num"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:34] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:34] Beginning plot type 'num'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-55-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:35] Completed plot type 'num'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:35] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:11] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:11] Beginning plot type 'num'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-55-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:12] Completed plot type 'num'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:12] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
 </div>
-</div>
-<div class="section level3">
-<h3 id="inspect_cat">inspect_cat()<a class="anchor" aria-label="anchor" href="#inspect_cat"></a>
+</section></section><section class="level3"><h3 id="inspect_cat">inspect_cat()<a class="anchor" aria-label="anchor" href="#inspect_cat"></a>
 </h3>
-<div class="section level4">
-<h4 id="if-lengthttd-1-5">
+<section class="level4"><h4 id="if-lengthttd-1-5">
 <code>if (length(ttd) == 1)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-1-5"></a>
 </h4>
 <p>If one dataset in <code>ttd</code>:</p>
 <ul>
-<li>check if there is at least 1 categorical column in the dataset in
-the <code>ttd</code> list
+<li>check if there is at least 1 categorical column in the dataset in the <code>ttd</code> list
 <ul>
 <li>if so, run:</li>
 </ul>
 </li>
 </ul>
-<div class="sourceCode" id="cb94"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb94"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_cat.html" class="external-link">inspect_cat</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  include_int <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb95"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb95"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"netflix_titles.csv"</span> <span class="op">=</span> <span class="va">ttd</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>,</span>
 <span>  plots <span class="op">=</span> <span class="st">"cat"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:36] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:36] Beginning plot type 'cat'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-57-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:38] Completed plot type 'cat'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:38] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:12] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:12] Beginning plot type 'cat'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-57-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:14] Completed plot type 'cat'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:14] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
 </div>
-<div class="section level4">
-<h4 id="if-lengthttd-2-5">
+</section><section class="level4"><h4 id="if-lengthttd-2-5">
 <code>if (length(ttd) == 2)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-2-5"></a>
 </h4>
 <p>If two datasets in <code>ttd</code>:</p>
 <ul>
-<li>check for intersecting columns in the two datasets in the
-<code>ttd</code> list</li>
+<li>check for intersecting columns in the two datasets in the <code>ttd</code> list</li>
 </ul>
-<div class="sourceCode" id="cb97"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb97"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://generics.r-lib.org/reference/setops.html" class="external-link">intersect</a></span><span class="op">(</span></span>
 <span>    x <span class="op">=</span> <span class="fu"><a href="../reference/check_ttd_cat_cols.html">check_ttd_cat_cols</a></span><span class="op">(</span><span class="va">ttd2</span><span class="op">)</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
@@ -1123,88 +1418,255 @@ the <code>ttd</code> list
 <span>  <span class="op">)</span></span>
 <span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
+</div>
 <ul>
 <li>If <code>TRUE</code>, store <code>intersecting_columns</code>
 </li>
 </ul>
-<div class="sourceCode" id="cb98"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb98"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">intersecting_columns</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://generics.r-lib.org/reference/setops.html" class="external-link">intersect</a></span><span class="op">(</span>x <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, y <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ttd2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+</div>
 <ul>
-<li>Use <code>intersecting_columns</code> to subset each dataset in
-<code>ttd</code> list.</li>
+<li>Use <code>intersecting_columns</code> to subset each dataset in <code>ttd</code> list.</li>
 </ul>
-<div class="sourceCode" id="cb99"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb99"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_cat.html" class="external-link">inspect_cat</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="va">intersecting_columns</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="va">intersecting_columns</span><span class="op">]</span>,</span>
 <span>  include_int <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb100"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb100"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>    <span class="st">"agencies.csv"</span> <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="va">intersecting_columns</span><span class="op">]</span>,</span>
 <span>    <span class="st">"launches.csv"</span> <span class="op">=</span> <span class="va">ttd2</span><span class="op">[[</span><span class="fl">2</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="va">intersecting_columns</span><span class="op">]</span></span>
 <span>    <span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"cat"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:39] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:39] Beginning plot type 'cat'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-61-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:39] Completed plot type 'cat'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:39] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:15] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:15] Beginning plot type 'cat'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-61-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:16] Completed plot type 'cat'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:16] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
+</div>
 <ul>
-<li>if there aren’t any intersecting categorical columns, run the
-following on the dataset with the categorical column
-<code>ttd[[?]]</code>:</li>
+<li>if there aren’t any intersecting categorical columns, run the following on the dataset with the categorical column <code>ttd[[?]]</code>:</li>
 </ul>
-<div class="sourceCode" id="cb102"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb102"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_cat.html" class="external-link">inspect_cat</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  include_int <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb103"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb103"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"netflix_titles.csv"</span> <span class="op">=</span> <span class="va">ttd</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"cat"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:40] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:40] Beginning plot type 'cat'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-63-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:42] Completed plot type 'cat'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:42] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:17] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:17] Beginning plot type 'cat'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-63-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:19] Completed plot type 'cat'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:19] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
 </div>
-<div class="section level4">
-<h4 id="if-lengthttd-3-5">
+</section><section class="level4"><h4 id="if-lengthttd-3-5">
 <code>if (length(ttd) &gt;= 3)</code><a class="anchor" aria-label="anchor" href="#if-lengthttd-3-5"></a>
 </h4>
 <p>If more than two datasets in <code>ttd</code>:</p>
-<div class="sourceCode" id="cb105"><pre class="downlit sourceCode r">
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb105"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/inspect_cat.html" class="external-link">inspect_cat</a></span><span class="op">(</span></span>
 <span>  df1 <span class="op">=</span> <span class="va">ttd_many</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span>,</span>
 <span>  df2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  include_int <span class="op">=</span> <span class="cn">FALSE</span></span>
 <span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">inspectdf</span><span class="fu">::</span><span class="fu"><a href="https://alastairrushworth.com/inspectdf/reference/show_plot.html" class="external-link">show_plot</a></span><span class="op">(</span>text_labels <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb106"><pre class="downlit sourceCode r">
+</div>
+<div class="cell" data-layout-align="center">
+<div class="sourceCode cell-code" id="cb106"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/inspect_plot.html">inspect_plot</a></span><span class="op">(</span></span>
 <span>  ttd <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"colors.csv.gz"</span> <span class="op">=</span> <span class="va">ttd_many</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">)</span>, </span>
 <span>  plots <span class="op">=</span> <span class="st">"cat"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:43] inspect_plot(): starting analysis</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:43] Beginning plot type 'cat'</span></span></code></pre></div>
-<p><img src="graphs_files/figure-html/unnamed-chunk-65-1.png" class="r-plt" alt="" width="80%" style="display: block; margin: auto;"></p>
-<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:43] Completed plot type 'cat'</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:43] inspect_plot(): all requested plots finished</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:20] inspect_plot(): starting analysis</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:20] Beginning plot type 'cat'</span></span></code></pre></div>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure><p><img src="graphs_files/figure-html/unnamed-chunk-65-1.png" class="quarto-figure quarto-figure-center" style="width:80.0%"></p>
+</figure>
+</div>
+</div>
+<pre><code><span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:20] Completed plot type 'cat'</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:20] inspect_plot(): all requested plots finished</span></span>
 <span><span class="co">#&gt; NULL</span></span></code></pre>
 </div>
-</div>
-</div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+</section></section></section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">

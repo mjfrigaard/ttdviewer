@@ -17,7 +17,7 @@ report
 #> Complexity: 12.8 per 100 SLOC; top 20% of files hold 55%
 #> Hotspot:    load_tt_data.R (22)
 #> DRYness:    0.78
-#> Untested:   check_ttd_log_cols, check_ttd_cat_cols, check_ttd_date_cols, check_ttd_list_cols, .guess_encoding, check_ttd_num_cols, ctr, mod_list_ui, test_logger, test_title_cleaning
+#> Untested:   check_ttd_log_cols, check_ttd_cat_cols, check_ttd_list_cols, check_ttd_date_cols, .guess_encoding, check_ttd_num_cols, ctr, mod_list_ui, test_logger, test_title_cleaning
 #> Flags:      none
 ```
 
@@ -82,8 +82,8 @@ unsupported file, and the zip and encoding helpers.
 | ctr.R | 12 | 30 | 0 | 0.0 | 0.83 |
 | globals.R | 5 | 1 | 0 | 0.0 | 1.00 |
 | has_min_cols.R | 4 | 17 | 0 | 0.0 | 0.81 |
-| tstmp.R | 3 | 12 | 0 | 0.0 | 0.73 |
 | ttd_length.R | 3 | 12 | 0 | 0.0 | 0.73 |
+| tstmp.R | 3 | 12 | 0 | 0.0 | 0.73 |
 
 ## Untested functions
 
@@ -92,8 +92,8 @@ below.
 
 - `check_ttd_log_cols`
 - `check_ttd_cat_cols`
-- `check_ttd_date_cols`
 - `check_ttd_list_cols`
+- `check_ttd_date_cols`
 - `.guess_encoding`
 - `check_ttd_num_cols`
 - `ctr`

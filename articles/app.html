@@ -13,7 +13,9 @@
 <link href="../deps/IBM_Plex_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><script src="../extra.js"></script><meta property="og:title" content="App">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="app_files/libs/quarto-html/popper.min.js"></script><script src="app_files/libs/quarto-html/tippy.umd.min.js"></script><link href="app_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="app_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><script src="../extra.js"></script><meta property="og:title" content="App">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -62,60 +64,56 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>App</h1>
-            
-      
 
-      <div class="d-none name"><code>app.Rmd</code></div>
+
+
+
+
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+
+
+
+
+
+    <div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dplyr.tidyverse.org" class="external-link">dplyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://tidyr.tidyverse.org" class="external-link">tidyr</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://alastairrushworth.github.io/inspectdf/" class="external-link">inspectdf</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mjfrigaard.github.io/ttdviewer/">ttdviewer</a></span><span class="op">)</span></span></code></pre></div>
-<div class="section level2">
-<h2 id="app-structure">App structure<a class="anchor" aria-label="anchor" href="#app-structure"></a>
+</div>
+<section class="level2"><h2 id="app-structure">App structure<a class="anchor" aria-label="anchor" href="#app-structure"></a>
 </h2>
-<p>The call tree below is built with <a href="https://mjfrigaard.github.io/stackcallr/" class="external-link"><code>stackcallr</code></a>.
-<code>call_tree_dir()</code> parses the files in <code>R/</code> without
-running them, and <code>modules_only = TRUE</code> keeps only the
-functions that call <code>NS()</code> or
-<code>moduleServer()</code>:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>stackcallr<span class="sc">::</span><span class="fu">call_tree_dir</span>(<span class="st">"../R"</span>, <span class="at">root =</span> <span class="st">"launch"</span>, <span class="at">modules_only =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>█─launch</span>
-<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>├─display_type</span>
-<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>├─█─app_ui</span>
-<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>│ ├─mod_input_ui</span>
-<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>│ ├─mod_download_ui</span>
-<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>│ ├─mod_summary_ui</span>
-<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a>│ ├─mod_plot_ui</span>
-<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a>│ └─mod_list_ui</span>
-<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a>└─█─app_server</span>
-<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a>  ├─mod_input_server</span>
-<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a>  ├─mod_download_server</span>
-<span id="cb2-13"><a href="#cb2-13" tabindex="-1"></a>  ├─mod_summary_server</span>
-<span id="cb2-14"><a href="#cb2-14" tabindex="-1"></a>  ├─mod_list_server</span>
-<span id="cb2-15"><a href="#cb2-15" tabindex="-1"></a>  └─mod_plot_server</span></code></pre></div>
-<div class="section level3">
-<h3 id="variable-inputs">Variable inputs<a class="anchor" aria-label="anchor" href="#variable-inputs"></a>
+<p>The call tree below is built with <a href="https://mjfrigaard.github.io/stackcallr/" class="external-link"><code>stackcallr</code></a>. <code>call_tree_dir()</code> parses the files in <code>R/</code> without running them, and <code>modules_only = TRUE</code> keeps only the functions that call <code>NS()</code> or <code>moduleServer()</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>stackcallr<span class="sc">::</span><span class="fu">call_tree_dir</span>(<span class="st">"../R"</span>, <span class="at">root =</span> <span class="st">"launch"</span>, <span class="at">modules_only =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>█─launch</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>├─display_type</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>├─█─app_ui</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>│ ├─mod_input_ui</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>│ ├─mod_download_ui</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>│ ├─mod_summary_ui</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>│ ├─mod_plot_ui</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>│ └─mod_list_ui</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>└─█─app_server</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  ├─mod_input_server</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  ├─mod_download_server</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  ├─mod_summary_server</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  ├─mod_list_server</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  └─mod_plot_server</span></code></pre></div>
+</div>
+<section class="level3"><h3 id="variable-inputs">Variable inputs<a class="anchor" aria-label="anchor" href="#variable-inputs"></a>
 </h3>
-<p>The dataset title input (<code>input$ds_title</code>) is collected in
-the <code><a href="../reference/mod_input_ui.html">mod_input_ui()</a></code> and <code><a href="../reference/mod_input_server.html">mod_input_server()</a></code>
-functions (the dropdown lists only titles with at least one data file;
-see the Data vignette) and passed to the <code><a href="../reference/load_tt_data.html">load_tt_data()</a></code>
-function:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p>The dataset title input (<code>input$ds_title</code>) is collected in the <code><a href="../reference/mod_input_ui.html">mod_input_ui()</a></code> and <code><a href="../reference/mod_input_server.html">mod_input_server()</a></code> functions (the dropdown lists only titles with at least one data file; see the Data vignette) and passed to the <code><a href="../reference/load_tt_data.html">load_tt_data()</a></code> function:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span><span class="op">{</span></span>
 <span>    <span class="va">result</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_tt_data.html">load_tt_data</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">dataset_title</span><span class="op">)</span></span>
 <span>    <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">result</span><span class="op">)</span> <span class="op">==</span> <span class="fl">0</span><span class="op">)</span> <span class="op">{</span></span>
@@ -140,95 +138,80 @@ function:</p>
 <span>    <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="../reference/mod_input_server.html">mod_input_server()</a></code> returns a list with two reactives:
-the dataset list (<code>data</code>) and the title
-(<code>ds_title</code>).</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+</div>
+<p><code><a href="../reference/mod_input_server.html">mod_input_server()</a></code> returns a list with two reactives: the dataset list (<code>data</code>) and the title (<code>ds_title</code>).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span><span class="op">(</span></span>
 <span>    <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
 <span>      data <span class="op">=</span> <span class="va">data</span>,</span>
 <span>      <span class="st">'ds_title'</span> <span class="op">=</span> <span class="fu">reactive</span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">ds_title</span><span class="op">)</span></span>
 <span>    <span class="op">)</span></span>
 <span>  <span class="op">)</span></span></code></pre></div>
-<p>In the <code><a href="../reference/app_server.html">app_server()</a></code>, the inputs are assigned to the
-<code>title_input</code> and separated into <code>selected_data</code>
-and <code>dataset_title</code>:</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+</div>
+<p>In the <code><a href="../reference/app_server.html">app_server()</a></code>, the inputs are assigned to the <code>title_input</code> and separated into <code>selected_data</code> and <code>dataset_title</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># initialize modules</span></span>
 <span><span class="va">title_input</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/mod_input_server.html">mod_input_server</a></span><span class="op">(</span><span class="st">"input"</span><span class="op">)</span></span>
 <span><span class="co"># return the data and title</span></span>
 <span><span class="va">selected_data</span> <span class="op">&lt;-</span> <span class="va">title_input</span><span class="op">$</span><span class="va">data</span></span>
 <span><span class="va">dataset_title</span> <span class="op">&lt;-</span> <span class="va">title_input</span><span class="op">$</span><span class="va">ds_title</span></span></code></pre></div>
+</div>
 <p>These reactive values are passed to the output modules.</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="list">List<a class="anchor" aria-label="anchor" href="#list"></a>
+</section></section><section class="level2"><h2 id="list">List<a class="anchor" aria-label="anchor" href="#list"></a>
 </h2>
-<p><code>mod_list</code> is a simple module that collects the list of
-<code>#TidyTuesday</code> datasets from the
-<code><a href="../reference/mod_input_server.html">mod_input_server()</a></code>:</p>
-<div class="section level3">
-<h3 id="input-controls">Input Controls<a class="anchor" aria-label="anchor" href="#input-controls"></a>
+<p><code>mod_list</code> is a simple module that collects the list of <code>#TidyTuesday</code> datasets from the <code><a href="../reference/mod_input_server.html">mod_input_server()</a></code>:</p>
+<section class="level3"><h3 id="input-controls">Input Controls<a class="anchor" aria-label="anchor" href="#input-controls"></a>
 </h3>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># collect data</span></span>
 <span><span class="fu"><a href="../reference/mod_list_server.html">mod_list_server</a></span><span class="op">(</span>id <span class="op">=</span> <span class="st">"listviewerlite"</span>, data <span class="op">=</span> <span class="va">selected_data</span><span class="op">)</span></span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="list-display">List Display<a class="anchor" aria-label="anchor" href="#list-display"></a>
+</section><section class="level3"><h3 id="list-display">List Display<a class="anchor" aria-label="anchor" href="#list-display"></a>
 </h3>
-<p>The list display comes from the <a href="https://long39ng.github.io/listviewerlite/" class="external-link"><code>listviewerlite</code>
-package</a>. The <code><a href="../reference/mod_list_server.html">mod_list_server()</a></code> accepts the
-<code>selected_data</code> as <code><a href="https://rdrr.io/r/utils/data.html" class="external-link">data()</a></code></p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<p>The list display comes from the <a href="https://long39ng.github.io/listviewerlite/" class="external-link"><code>listviewerlite</code> package</a>. The <code><a href="../reference/mod_list_server.html">mod_list_server()</a></code> accepts the <code>selected_data</code> as <code><a href="https://rdrr.io/r/utils/data.html" class="external-link">data()</a></code></p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># render data()</span></span>
 <span><span class="va">output</span><span class="op">$</span><span class="va">list</span> <span class="op">&lt;-</span> <span class="fu">renderUI</span><span class="op">(</span><span class="op">{</span></span>
 <span>  <span class="fu">req</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span>  <span class="fu">listviewerlite</span><span class="fu">::</span><span class="fu"><a href="https://long39ng.github.io/listviewerlite/reference/listview.html" class="external-link">listview</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
 </div>
-</div>
-<div class="section level2">
-<h2 id="graphs">Graphs<a class="anchor" aria-label="anchor" href="#graphs"></a>
+</section></section><section class="level2"><h2 id="graphs">Graphs<a class="anchor" aria-label="anchor" href="#graphs"></a>
 </h2>
-<p>The graphs are controlled by the <code>mod_plot</code> module, which
-handles the interactive data visualizations for the
-<code>#TidyTuesday</code> dataset list. The module is designed with a
-flexible interface for exploring different types of plots across
-multiple datasets with:</p>
-<ol style="list-style-type: decimal">
-<li>Unique namespace IDs and reactive data handling for flexible input
-processing<br>
+<p>The graphs are controlled by the <code>mod_plot</code> module, which handles the interactive data visualizations for the <code>#TidyTuesday</code> dataset list. The module is designed with a flexible interface for exploring different types of plots across multiple datasets with:</p>
+<ol type="1">
+<li>Unique namespace IDs and reactive data handling for flexible input processing<br>
 </li>
-<li>Dynamic UI generation and event-driven updates for creating outputs
-based on the underlying data</li>
+<li>Dynamic UI generation and event-driven updates for creating outputs based on the underlying data</li>
 </ol>
-<div class="section level3">
-<h3 id="input-controls-1">Input Controls<a class="anchor" aria-label="anchor" href="#input-controls-1"></a>
+<section class="level3"><h3 id="input-controls-1">Input Controls<a class="anchor" aria-label="anchor" href="#input-controls-1"></a>
 </h3>
 <p>The UI creates two main input controls:</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">selectInput</span><span class="op">(</span></span>
 <span>  <span class="fu">ns</span><span class="op">(</span><span class="st">"dataset"</span><span class="op">)</span>,</span>
 <span>  <span class="st">"Choose dataset:"</span>,</span>
 <span>  choices <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  selected <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p>This dropdown allows users to select which dataset they want to
-visualize. The choices are populated dynamically based on the available
-datasets.</p>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+</div>
+<p>This dropdown allows users to select which dataset they want to visualize. The choices are populated dynamically based on the available datasets.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">checkboxGroupInput</span><span class="op">(</span></span>
 <span>  <span class="fu">ns</span><span class="op">(</span><span class="st">"plots"</span><span class="op">)</span>,</span>
 <span>  <span class="st">"Select plot type:"</span>,</span>
 <span>  choices <span class="op">=</span> <span class="fu"><a href="../reference/plot_labels.html">plot_labels</a></span><span class="op">(</span><span class="op">)</span>,</span>
 <span>  selected <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"types"</span>,<span class="st">"mem"</span>,<span class="st">"na"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="../reference/plot_labels.html">plot_labels()</a></code> maps readable names to the plot codes
-<code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> expects; the same names are used for the
-plot headings:</p>
-<table class="table">
+</div>
+<p><code><a href="../reference/plot_labels.html">plot_labels()</a></code> maps readable names to the plot codes <code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> expects; the same names are used for the plot headings:</p>
+<table class="table caption-top">
 <thead><tr class="header">
 <th>Label</th>
 <th>Code</th>
@@ -264,14 +247,14 @@ plot headings:</p>
 </tr>
 </tbody>
 </table>
-<p>The checkbox group lets users select multiple plot types
-simultaneously. The default selection includes three fundamental plots:
-column types, memory usage, and missing values analysis.</p>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<p>The checkbox group lets users select multiple plot types simultaneously. The default selection includes three fundamental plots: column types, memory usage, and missing values analysis.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">uiOutput</span><span class="op">(</span><span class="fu">ns</span><span class="op">(</span><span class="st">"plots_ui"</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<p>This <code>uiOutput()</code> holds the plots. The server fills it
-based on the user’s selections.</p>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+</div>
+<p>This <code>uiOutput()</code> holds the plots. The server fills it based on the user’s selections.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ttd_r</span> <span class="op">&lt;-</span> <span class="kw">if</span> <span class="op">(</span><span class="fu">is.reactive</span><span class="op">(</span><span class="va">ttd</span><span class="op">)</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu"><a href="../reference/logr_msg.html">logr_msg</a></span><span class="op">(</span>message <span class="op">=</span> <span class="st">"ttd is reactive"</span>, level <span class="op">=</span> <span class="st">"DEBUG"</span><span class="op">)</span></span>
 <span>  <span class="va">ttd</span></span>
@@ -281,12 +264,10 @@ based on the user’s selections.</p>
 <span>    level <span class="op">=</span> <span class="st">"DEBUG"</span><span class="op">)</span></span>
 <span>  <span class="fu">reactive</span><span class="op">(</span><span class="va">ttd</span><span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<p>The server function accepts reactive or static data. Reactive data
-comes from the input module; static data is wrapped in
-<code>reactive()</code>, so the module works either way. The observer
-extracts dataset names from the reactive data (<code>ttd_r()</code>),
-and provides fallback logic if names are missing (by using indices).</p>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+</div>
+<p>The server function accepts reactive or static data. Reactive data comes from the input module; static data is wrapped in <code>reactive()</code>, so the module works either way. The observer extracts dataset names from the reactive data (<code>ttd_r()</code>), and provides fallback logic if names are missing (by using indices).</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">observe</span><span class="op">(</span><span class="op">{</span></span>
 <span>  <span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span><span class="op">{</span></span>
 <span>    <span class="va">ds</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="fu">ttd_r</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
@@ -306,20 +287,13 @@ and provides fallback logic if names are missing (by using indices).</p>
 <span>  <span class="op">}</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">bindEvent</span><span class="op">(</span><span class="fu">ttd_r</span><span class="op">(</span><span class="op">)</span>, once <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<div class="section level4">
-<h4 id="populating-the-dataset-selector">Populating the dataset selector<a class="anchor" aria-label="anchor" href="#populating-the-dataset-selector"></a>
+</div>
+<section class="level4"><h4 id="populating-the-dataset-selector">Populating the dataset selector<a class="anchor" aria-label="anchor" href="#populating-the-dataset-selector"></a>
 </h4>
-<p>The <code>selectInput()</code> is updated with available choices and
-selects the first dataset by default. The
-<code>bindEvent(ttd_r(), once = FALSE)</code> ensures this runs whenever
-the data changes, but not on every reactive cycle.</p>
-<p><code>renderUI</code> creates plot containers dynamically by
-validating the input with <code>req()</code>, then mapping over the
-selected plot types with <code><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">purrr::map()</a></code>. The namespace
-function (<code>NS()</code>) creates a unique plot id, which also
-creates a unique plot container with headers and specified
-dimensions.</p>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<p>The <code>selectInput()</code> is updated with available choices and selects the first dataset by default. The <code>bindEvent(ttd_r(), once = FALSE)</code> ensures this runs whenever the data changes, but not on every reactive cycle.</p>
+<p><code>renderUI</code> creates plot containers dynamically by validating the input with <code>req()</code>, then mapping over the selected plot types with <code><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">purrr::map()</a></code>. The namespace function (<code>NS()</code>) creates a unique plot id, which also creates a unique plot container with headers and specified dimensions.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">output</span><span class="op">$</span><span class="va">plots_ui</span> <span class="op">&lt;-</span> <span class="fu">renderUI</span><span class="op">(</span><span class="op">{</span></span>
 <span>  <span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span><span class="op">{</span></span>
 <span>    <span class="fu">req</span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">dataset</span>, <span class="va">input</span><span class="op">$</span><span class="va">plots</span><span class="op">)</span></span>
@@ -335,20 +309,12 @@ dimensions.</p>
 <span>  <span class="op">}</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
 </div>
-</div>
-<div class="section level3">
-<h3 id="plot-display">Plot Display<a class="anchor" aria-label="anchor" href="#plot-display"></a>
+</section></section><section class="level3"><h3 id="plot-display">Plot Display<a class="anchor" aria-label="anchor" href="#plot-display"></a>
 </h3>
-<p>The most complex part of the <code>mod_plot</code> handles the plot
-generation. The observer validates the dataset selection exists in the
-reactive list (<code>ttd_r()</code>), then extracts the selected dataset
-as a standalone data frame (<code>df</code>).</p>
-<p><code><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">purrr::walk()</a></code> iterates over each selected plot type and
-creates individual plot outputs with unique IDs using the
-<code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> function. <code>bindEvent()</code> limits
-unnecessary updates with event-driven reactivity and responding to
-changes in either dataset or plot selections.</p>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<p>The most complex part of the <code>mod_plot</code> handles the plot generation. The observer validates the dataset selection exists in the reactive list (<code>ttd_r()</code>), then extracts the selected dataset as a standalone data frame (<code>df</code>).</p>
+<p><code><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">purrr::walk()</a></code> iterates over each selected plot type and creates individual plot outputs with unique IDs using the <code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> function. <code>bindEvent()</code> limits unnecessary updates with event-driven reactivity and responding to changes in either dataset or plot selections.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">observe</span><span class="op">(</span><span class="op">{</span></span>
 <span>  <span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span><span class="op">{</span></span>
 <span>    <span class="va">ds_list</span> <span class="op">&lt;-</span> <span class="fu">req</span><span class="op">(</span><span class="fu">ttd_r</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
@@ -377,12 +343,10 @@ changes in either dataset or plot selections.</p>
 <span>  <span class="op">}</span><span class="op">)</span></span>
 <span><span class="op">}</span><span class="op">)</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">bindEvent</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">input</span><span class="op">$</span><span class="va">dataset</span>, <span class="va">input</span><span class="op">$</span><span class="va">plots</span><span class="op">)</span>, ignoreNULL <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></code></pre></div>
-<div class="section level4">
-<h4 id="inspect_plot">inspect_plot()<a class="anchor" aria-label="anchor" href="#inspect_plot"></a>
+</div>
+<section class="level4"><h4 id="inspect_plot">inspect_plot()<a class="anchor" aria-label="anchor" href="#inspect_plot"></a>
 </h4>
-<p>The module interfaces use the <code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> utility
-function, which uses the <code>inspectdf</code> package to generate
-different types of exploratory plots:</p>
+<p>The module interfaces use the <code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> utility function, which uses the <code>inspectdf</code> package to generate different types of exploratory plots:</p>
 <ul>
 <li>
 <strong>“types”</strong>: Column type distributions</li>
@@ -400,11 +364,10 @@ different types of exploratory plots:</p>
 <li>
 <strong>“cat”</strong>: Categorical column summaries</li>
 </ul>
-<p>The <code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> function handles the complexity of
-determining appropriate visualizations based on data characteristics and
-the number of datasets.</p>
+<p>The <code><a href="../reference/inspect_plot.html">inspect_plot()</a></code> function handles the complexity of determining appropriate visualizations based on data characteristics and the number of datasets.</p>
 <p>In the main app, the module is integrated as:</p>
-<div class="sourceCode" id="cb15"><pre class="downlit sourceCode r">
+<div class="cell">
+<div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># In app_ui()</span></span>
 <span><span class="fu">bslib</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/bslib/reference/nav-items.html" class="external-link">nav_panel</a></span><span class="op">(</span><span class="st">"Graphs"</span>, <span class="fu"><a href="../reference/mod_plot_ui.html">mod_plot_ui</a></span><span class="op">(</span><span class="st">"viz"</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -413,61 +376,27 @@ the number of datasets.</p>
 <span><span class="va">selected_data</span> <span class="op">&lt;-</span> <span class="va">title_input</span><span class="op">$</span><span class="va">data</span></span>
 <span><span class="fu"><a href="../reference/mod_plot_server.html">mod_plot_server</a></span><span class="op">(</span><span class="st">"viz"</span>, ttd <span class="op">=</span> <span class="va">selected_data</span><span class="op">)</span></span></code></pre></div>
 </div>
-<div class="section level4">
-<h4 id="reactive-or-static-data">Reactive or static data<a class="anchor" aria-label="anchor" href="#reactive-or-static-data"></a>
+</section><section class="level4"><h4 id="reactive-or-static-data">Reactive or static data<a class="anchor" aria-label="anchor" href="#reactive-or-static-data"></a>
 </h4>
-<p>The module receives data through the <code>ttd</code> parameter, but
-it can be a reactive expression from another module <em>or</em> static
-data passed directly. <code>selected_data</code> is a reactive
-containing <code>#TidyTuesday</code> datasets from the
-<code>mod_input</code> module, providing a complete visualization
-interface within the “Graphs” tab.</p>
-<p>The input handling also makes the module highly reusable across
-different contexts.</p>
-</div>
-</div>
-<div class="section level3">
-<h3 id="error-handling">Error Handling<a class="anchor" aria-label="anchor" href="#error-handling"></a>
+<p>The module receives data through the <code>ttd</code> parameter, but it can be a reactive expression from another module <em>or</em> static data passed directly. <code>selected_data</code> is a reactive containing <code>#TidyTuesday</code> datasets from the <code>mod_input</code> module, providing a complete visualization interface within the “Graphs” tab.</p>
+<p>The input handling also makes the module highly reusable across different contexts.</p>
+</section></section><section class="level3"><h3 id="error-handling">Error Handling<a class="anchor" aria-label="anchor" href="#error-handling"></a>
 </h3>
-<p>The module implements comprehensive error handling at multiple
-levels. Input validation is handled using <code>req()</code> to avoid
-processing invalid states. <code><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch()</a></code> is used for graceful
-degradation with fallback UI elements. The <code><a href="../reference/logr_msg.html">logr_msg()</a></code>
-function prints plot-level error handling at different severity levels
-with visual placeholders and user-friendly error messages.</p>
-</div>
-</div>
-<div class="section level2">
-<h2 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
+<p>The module implements comprehensive error handling at multiple levels. Input validation is handled using <code>req()</code> to avoid processing invalid states. <code><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch()</a></code> is used for graceful degradation with fallback UI elements. The <code><a href="../reference/logr_msg.html">logr_msg()</a></code> function prints plot-level error handling at different severity levels with visual placeholders and user-friendly error messages.</p>
+</section></section><section class="level2"><h2 id="summary">Summary<a class="anchor" aria-label="anchor" href="#summary"></a>
 </h2>
-<p>The Summary tab (<code><a href="../reference/mod_summary_ui.html">mod_summary_ui()</a></code> and
-<code><a href="../reference/mod_summary_server.html">mod_summary_server()</a></code>) lists each file with its rows and
-columns. For the file picked in its dropdown, it shows three
-<code>reactable</code> tables:</p>
+<p>The Summary tab (<code><a href="../reference/mod_summary_ui.html">mod_summary_ui()</a></code> and <code><a href="../reference/mod_summary_server.html">mod_summary_server()</a></code>) lists each file with its rows and columns. For the file picked in its dropdown, it shows three <code>reactable</code> tables:</p>
 <ul>
-<li>Summary statistics: rows, columns, missing values, complete rows,
-and data types, from <code><a href="../reference/tt_file_summary.html">tt_file_summary()</a></code>.</li>
-<li>Variable information: one row per column with its type, missing
-count, missing percent, and unique values, from
-<code><a href="../reference/tt_var_info.html">tt_var_info()</a></code>. Missing percents over 10 are shaded yellow;
-over 50, red.</li>
-<li>Data: the file itself in a searchable, sortable, paged table. Only
-the first 1,000 rows are shown to keep the browser responsive; the
-sidebar download has the full file.</li>
-</ul>
-</div>
-<div class="section level2">
-<h2 id="download">Download<a class="anchor" aria-label="anchor" href="#download"></a>
+<li>Summary statistics: rows, columns, missing values, complete rows, and data types, from <code><a href="../reference/tt_file_summary.html">tt_file_summary()</a></code>.</li>
+<li>Variable information: one row per column with its type, missing count, missing percent, and unique values, from <code><a href="../reference/tt_var_info.html">tt_var_info()</a></code>. Missing percents over 10 are shaded yellow; over 50, red.</li>
+<li>Data: the file itself in a searchable, sortable, paged table. Only the first 1,000 rows are shown to keep the browser responsive; the sidebar download has the full file.</li>
+</ul></section><section class="level2"><h2 id="download">Download<a class="anchor" aria-label="anchor" href="#download"></a>
 </h2>
-<p>The sidebar download (<code><a href="../reference/mod_download_ui.html">mod_download_ui()</a></code> and
-<code><a href="../reference/mod_download_server.html">mod_download_server()</a></code>) saves the loaded data. The first
-dropdown picks “All files” or one file from the title (the server fills
-it with <code>names(data())</code> each time a title loads); the second
-picks the format:</p>
-<table class="table">
+<p>The sidebar download (<code><a href="../reference/mod_download_ui.html">mod_download_ui()</a></code> and <code><a href="../reference/mod_download_server.html">mod_download_server()</a></code>) saves the loaded data. The first dropdown picks “All files” or one file from the title (the server fills it with <code>names(data())</code> each time a title loads); the second picks the format:</p>
+<table class="table caption-top">
 <colgroup>
-<col width="50%">
-<col width="50%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead><tr class="header">
 <th>Format</th>
@@ -481,27 +410,167 @@ picks the format:</p>
 </tr>
 <tr class="even">
 <td>Parquet</td>
-<td>each data frame written with
-<code><a href="https://nanoparquet.r-lib.org/reference/write_parquet.html" class="external-link">nanoparquet::write_parquet()</a></code>
+<td>each data frame written with <code><a href="https://nanoparquet.r-lib.org/reference/write_parquet.html" class="external-link">nanoparquet::write_parquet()</a></code>
 </td>
 </tr>
 </tbody>
 </table>
-<p>One file downloads under its own name with the format’s extension
-(for example, <code>sets.parquet</code>). “All files” from a title with
-several files downloads one <code>.zip</code> named after the title and
-format (for example, <code>lego_database_csv.zip</code>). The internal
-helpers <code><a href="../reference/tt_download_filename.html">tt_download_filename()</a></code> and
-<code><a href="../reference/write_tt_download.html">write_tt_download()</a></code> pick the name and write the file:</p>
-<div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
+<p>One file downloads under its own name with the format’s extension (for example, <code>sets.parquet</code>). “All files” from a title with several files downloads one <code>.zip</code> named after the title and format (for example, <code>lego_database_csv.zip</code>). The internal helpers <code><a href="../reference/tt_download_filename.html">tt_download_filename()</a></code> and <code><a href="../reference/write_tt_download.html">write_tt_download()</a></code> pick the name and write the file:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ttd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_tt_data.html">load_tt_data</a></span><span class="op">(</span><span class="st">"Space Launches"</span><span class="op">)</span></span>
 <span><span class="fu">ttdviewer</span><span class="fu">:::</span><span class="fu"><a href="../reference/tt_download_filename.html">tt_download_filename</a></span><span class="op">(</span><span class="va">ttd</span>, <span class="st">"parquet"</span>, <span class="st">"Space Launches"</span><span class="op">)</span></span>
 <span><span class="fu">ttdviewer</span><span class="fu">:::</span><span class="fu"><a href="../reference/write_tt_download.html">write_tt_download</a></span><span class="op">(</span><span class="va">ttd</span>, <span class="st">"parquet"</span>, file <span class="op">=</span> <span class="st">"space_launches_parquet.zip"</span><span class="op">)</span></span></code></pre></div>
 </div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+</section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">

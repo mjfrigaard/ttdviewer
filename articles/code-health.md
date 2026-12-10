@@ -20,99 +20,99 @@ Run the tests, then measure line coverage with `covr`:
 
 ``` r
 
-testthat::test_local("..", reporter = "summary")
+testthat::test_local("..", reporter = "summary", stop_on_failure = FALSE)
 #> app_server:
 #> Loading required package: shiny
-#> INFO [2026-12-10 07:21:55] Initializing app server
-#> INFO [2026-12-10 07:21:55] mod_single_plot_server[viz]: initializing
-#> SUCCESS [2026-12-10 07:21:55] mod_plot_server[viz]: setup complete
-#> SUCCESS [2026-12-10 07:21:55] All modules successfully initialized
-#> .INFO [2026-12-10 07:21:56] Session ended for user: 
+#> INFO [2026-12-10 08:33:15] Initializing app server
+#> INFO [2026-12-10 08:33:15] mod_single_plot_server[viz]: initializing
+#> SUCCESS [2026-12-10 08:33:15] mod_plot_server[viz]: setup complete
+#> SUCCESS [2026-12-10 08:33:15] All modules successfully initialized
+#> .INFO [2026-12-10 08:33:16] Session ended for user: 
 #> 
-#> app_ui: INFO [2026-12-10 07:21:56] Available dataset choices: 432
-#> ........INFO [2026-12-10 07:21:56] Available dataset choices: 432
-#> .INFO [2026-12-10 07:21:56] Available dataset choices: 432
-#> ...INFO [2026-12-10 07:21:56] Available dataset choices: 432
+#> app_ui: INFO [2026-12-10 08:33:16] Available dataset choices: 432
+#> ........INFO [2026-12-10 08:33:16] Available dataset choices: 432
+#> .INFO [2026-12-10 08:33:16] Available dataset choices: 432
+#> ...INFO [2026-12-10 08:33:16] Available dataset choices: 432
 #> ..
-#> clean_title_string: ........ERROR [2026-12-10 07:21:56] Invalid dataset_title provided
-#> .WARN [2026-12-10 07:21:56] Empty dataset_title provided
-#> .SUCCESS [2026-12-10 07:21:56] Dataset title found in metadata! U.S. Wind Turbines (2018-2022)
+#> clean_title_string: ........ERROR [2026-12-10 08:33:16] Invalid dataset_title provided
+#> .WARN [2026-12-10 08:33:17] Empty dataset_title provided
+#> .SUCCESS [2026-12-10 08:33:17] Dataset title found in metadata! U.S. Wind Turbines (2018-2022)
 #> .
-#> col_helpers: ..............INFO [2026-12-10 07:21:57] Datasets in list: a.csv, b.csv
-#> INFO [2026-12-10 07:21:57] Created metadata tibble with 9 rows covering 2 datasets
-#> ....ERROR [2026-12-10 07:21:57] Error: Input is not a list: character
-#> .ERROR [2026-12-10 07:21:57] Error: No data frames found in list
+#> col_helpers: ..............INFO [2026-12-10 08:33:17] Datasets in list: a.csv, b.csv
+#> INFO [2026-12-10 08:33:17] Created metadata tibble with 9 rows covering 2 datasets
+#> ....ERROR [2026-12-10 08:33:17] Error: Input is not a list: character
+#> .ERROR [2026-12-10 08:33:17] Error: No data frames found in list
 #> .
 #> data: ...
-#> download_tt_data: .....INFO [2026-12-10 07:21:57] Wrote csv download: data.csv
-#> ..INFO [2026-12-10 07:21:57] Wrote parquet download: data.parquet
-#> .INFO [2026-12-10 07:21:57] Wrote csv download: a.csv, b.csv
-#> ....INFO [2026-12-10 07:21:57] Wrote parquet download: a.parquet, b.parquet
+#> download_tt_data: .....INFO [2026-12-10 08:33:17] Wrote csv download: data.csv
+#> ..INFO [2026-12-10 08:33:17] Wrote parquet download: data.parquet
+#> .INFO [2026-12-10 08:33:17] Wrote csv download: a.csv, b.csv
+#> ....INFO [2026-12-10 08:33:17] Wrote parquet download: a.parquet, b.parquet
 #> .
-#> inspect_plot: INFO [2026-12-10 07:21:57] inspect_plot(): starting analysis
-#> ERROR [2026-12-10 07:21:57] Invalid plot type(s): bogus - valid are: types, mem, na, cor, imb, num, cat
-#> FATAL [2026-12-10 07:21:57] inspect_plot(): FATAL error - Invalid plot type(s): bogus - valid are: types, mem, na, cor, imb, num, cat
-#> .INFO [2026-12-10 07:21:57] inspect_plot(): starting analysis
-#> INFO [2026-12-10 07:21:57] Beginning plot type 'types'
-#> SUCCESS [2026-12-10 07:21:57] Completed plot type 'types'
-#> SUCCESS [2026-12-10 07:21:57] inspect_plot(): all requested plots finished
-#> ..INFO [2026-12-10 07:21:57] inspect_plot(): starting analysis
-#> INFO [2026-12-10 07:21:57] Beginning plot type 'imb'
-#> INFO [2026-12-10 07:21:57] Skipping 'nums.csv' for plot 'imb' (no categorical columns)
-#> SUCCESS [2026-12-10 07:21:57] Completed plot type 'imb'
-#> SUCCESS [2026-12-10 07:21:57] inspect_plot(): all requested plots finished
-#> .INFO [2026-12-10 07:21:57] inspect_plot(): starting analysis
-#> INFO [2026-12-10 07:21:57] Beginning plot type 'cat'
-#> INFO [2026-12-10 07:21:57] Skipping 'nums.csv' for plot 'cat' (no categorical columns)
-#> SUCCESS [2026-12-10 07:21:57] Completed plot type 'cat'
-#> SUCCESS [2026-12-10 07:21:57] inspect_plot(): all requested plots finished
+#> inspect_plot: INFO [2026-12-10 08:33:17] inspect_plot(): starting analysis
+#> ERROR [2026-12-10 08:33:17] Invalid plot type(s): bogus - valid are: types, mem, na, cor, imb, num, cat
+#> FATAL [2026-12-10 08:33:17] inspect_plot(): FATAL error - Invalid plot type(s): bogus - valid are: types, mem, na, cor, imb, num, cat
+#> .INFO [2026-12-10 08:33:17] inspect_plot(): starting analysis
+#> INFO [2026-12-10 08:33:17] Beginning plot type 'types'
+#> SUCCESS [2026-12-10 08:33:17] Completed plot type 'types'
+#> SUCCESS [2026-12-10 08:33:17] inspect_plot(): all requested plots finished
+#> ..INFO [2026-12-10 08:33:17] inspect_plot(): starting analysis
+#> INFO [2026-12-10 08:33:17] Beginning plot type 'imb'
+#> INFO [2026-12-10 08:33:17] Skipping 'nums.csv' for plot 'imb' (no categorical columns)
+#> SUCCESS [2026-12-10 08:33:17] Completed plot type 'imb'
+#> SUCCESS [2026-12-10 08:33:17] inspect_plot(): all requested plots finished
+#> .INFO [2026-12-10 08:33:17] inspect_plot(): starting analysis
+#> INFO [2026-12-10 08:33:17] Beginning plot type 'cat'
+#> INFO [2026-12-10 08:33:17] Skipping 'nums.csv' for plot 'cat' (no categorical columns)
+#> SUCCESS [2026-12-10 08:33:17] Completed plot type 'cat'
+#> SUCCESS [2026-12-10 08:33:17] inspect_plot(): all requested plots finished
 #> .
-#> launch_app: INFO [2026-12-10 07:21:57] App not running in interactive session
-#> INFO [2026-12-10 07:21:57] Available dataset choices: 432
-#> ..INFO [2026-12-10 07:21:57] App not running in interactive session
+#> launch_app: INFO [2026-12-10 08:33:17] App not running in interactive session
+#> INFO [2026-12-10 08:33:17] Available dataset choices: 432
+#> ..INFO [2026-12-10 08:33:17] App not running in interactive session
 #> ..
-#> load_tt_data: .INFO [2026-12-10 07:21:57] Starting import for data.csv from https://example.com/data.csv
-#> .SUCCESS [2026-12-10 07:21:57] Successfully loaded data.csv
-#> ....INFO [2026-12-10 07:21:57] Starting import for data.csv.gz from https://example.com/data.csv.gz
-#> .SUCCESS [2026-12-10 07:21:57] Successfully loaded data.csv.gz
-#> ..INFO [2026-12-10 07:21:57] Starting import for data.tsv from https://example.com/data.tsv
-#> .SUCCESS [2026-12-10 07:21:57] Successfully loaded data.tsv
-#> ..INFO [2026-12-10 07:21:57] Starting import for data.xlsx from https://example.com/data.xlsx
-#> SUCCESS [2026-12-10 07:21:57] Successfully loaded data.xlsx
-#> .....INFO [2026-12-10 07:21:57] Starting import for data.rds from https://example.com/data.rds
-#> SUCCESS [2026-12-10 07:21:57] Successfully loaded data.rds
-#> ....ERROR [2026-12-10 07:21:57] Skipping unsupported file type 'vgz' for data.vgz
-#> .INFO [2026-12-10 07:21:57] Starting import for data.zip from https://example.com/data.zip
-#> SUCCESS [2026-12-10 07:21:57] Successfully loaded data.zip
-#> .......INFO [2026-12-10 07:21:58] Starting import for report.csv from https://example.com/report.csv
-#> SUCCESS [2026-12-10 07:21:58] Successfully loaded report.csv
-#> .INFO [2026-12-10 07:21:58] Starting import for data.csv from https://example.com/data.csv
-#> SUCCESS [2026-12-10 07:21:58] Successfully loaded data.csv
-#> .INFO [2026-12-10 07:21:58] Starting import for a.csv from https://example.com/a.csv
-#> SUCCESS [2026-12-10 07:21:58] Successfully loaded a.csv
-#> INFO [2026-12-10 07:21:58] Starting import for b.csv from https://example.com/b.csv
-#> SUCCESS [2026-12-10 07:21:58] Successfully loaded b.csv
-#> ..INFO [2026-12-10 07:21:58] Starting import for ok.csv from https://example.com/ok.csv
-#> SUCCESS [2026-12-10 07:21:58] Successfully loaded ok.csv
-#> INFO [2026-12-10 07:21:58] Starting import for bad.csv from https://example.com/bad.csv
-#> ERROR [2026-12-10 07:21:58] Failed to load bad.csv: simulated network error
-#> ..INFO [2026-12-10 07:21:58] Starting import for bad.csv from https://example.com/bad.csv
-#> ERROR [2026-12-10 07:21:58] Failed to load bad.csv: connection refused
-#> ......INFO [2026-12-10 07:21:58] Starting import for data.csv from https://example.com/data.csv
-#> SUCCESS [2026-12-10 07:21:58] Successfully loaded data.csv
-#> ..INFO [2026-12-10 07:21:58] Starting import for data.csv from https://example.com/data.csv
-#> SUCCESS [2026-12-10 07:21:58] Successfully loaded data.csv
-#> .INFO [2026-12-10 07:21:58] Starting import for data.csv from https://example.com/data.csv
-#> SUCCESS [2026-12-10 07:21:58] Successfully loaded data.csv
+#> load_tt_data: .INFO [2026-12-10 08:33:17] Starting import for data.csv from https://example.com/data.csv
+#> .SUCCESS [2026-12-10 08:33:17] Successfully loaded data.csv
+#> ....INFO [2026-12-10 08:33:17] Starting import for data.csv.gz from https://example.com/data.csv.gz
+#> .SUCCESS [2026-12-10 08:33:17] Successfully loaded data.csv.gz
+#> ..INFO [2026-12-10 08:33:18] Starting import for data.tsv from https://example.com/data.tsv
+#> .SUCCESS [2026-12-10 08:33:18] Successfully loaded data.tsv
+#> ..INFO [2026-12-10 08:33:18] Starting import for data.xlsx from https://example.com/data.xlsx
+#> SUCCESS [2026-12-10 08:33:18] Successfully loaded data.xlsx
+#> .....INFO [2026-12-10 08:33:18] Starting import for data.rds from https://example.com/data.rds
+#> SUCCESS [2026-12-10 08:33:18] Successfully loaded data.rds
+#> ....ERROR [2026-12-10 08:33:18] Skipping unsupported file type 'vgz' for data.vgz
+#> .INFO [2026-12-10 08:33:18] Starting import for data.zip from https://example.com/data.zip
+#> SUCCESS [2026-12-10 08:33:18] Successfully loaded data.zip
+#> .......INFO [2026-12-10 08:33:18] Starting import for report.csv from https://example.com/report.csv
+#> SUCCESS [2026-12-10 08:33:18] Successfully loaded report.csv
+#> .INFO [2026-12-10 08:33:18] Starting import for data.csv from https://example.com/data.csv
+#> SUCCESS [2026-12-10 08:33:18] Successfully loaded data.csv
+#> .INFO [2026-12-10 08:33:18] Starting import for a.csv from https://example.com/a.csv
+#> SUCCESS [2026-12-10 08:33:18] Successfully loaded a.csv
+#> INFO [2026-12-10 08:33:18] Starting import for b.csv from https://example.com/b.csv
+#> SUCCESS [2026-12-10 08:33:18] Successfully loaded b.csv
+#> ..INFO [2026-12-10 08:33:18] Starting import for ok.csv from https://example.com/ok.csv
+#> SUCCESS [2026-12-10 08:33:18] Successfully loaded ok.csv
+#> INFO [2026-12-10 08:33:18] Starting import for bad.csv from https://example.com/bad.csv
+#> ERROR [2026-12-10 08:33:18] Failed to load bad.csv: simulated network error
+#> ..INFO [2026-12-10 08:33:18] Starting import for bad.csv from https://example.com/bad.csv
+#> ERROR [2026-12-10 08:33:18] Failed to load bad.csv: connection refused
+#> ......INFO [2026-12-10 08:33:18] Starting import for data.csv from https://example.com/data.csv
+#> SUCCESS [2026-12-10 08:33:18] Successfully loaded data.csv
+#> ..INFO [2026-12-10 08:33:18] Starting import for data.csv from https://example.com/data.csv
+#> SUCCESS [2026-12-10 08:33:18] Successfully loaded data.csv
+#> .INFO [2026-12-10 08:33:18] Starting import for data.csv from https://example.com/data.csv
+#> SUCCESS [2026-12-10 08:33:18] Successfully loaded data.csv
 #> ....
-#> logr_msg: FATAL [2026-12-10 07:21:58] test message
-#> .ERROR [2026-12-10 07:21:58] test message
-#> .WARN [2026-12-10 07:21:58] test message
-#> .SUCCESS [2026-12-10 07:21:58] test message
-#> .INFO [2026-12-10 07:21:58] test message
-#> ...INFO [2026-12-10 07:21:58] test message
-#> .INFO [2026-12-10 07:21:58] first
-#> .WARN [2026-12-10 07:21:58] plain message
+#> logr_msg: FATAL [2026-12-10 08:33:18] test message
+#> .ERROR [2026-12-10 08:33:18] test message
+#> .WARN [2026-12-10 08:33:18] test message
+#> .SUCCESS [2026-12-10 08:33:18] test message
+#> .INFO [2026-12-10 08:33:18] test message
+#> ...INFO [2026-12-10 08:33:18] test message
+#> .INFO [2026-12-10 08:33:18] first
+#> .WARN [2026-12-10 08:33:18] plain message
 #> ...
 #> mod_download: .................
 #> mod_list: .
@@ -129,7 +129,6 @@ testthat::test_local("..", reporter = "summary")
 #> tstmp: ...
 #> 
 #> ══ DONE ════════════════════════════════════════════════════════════════════════
-#> Way to go!
 ```
 
 ``` r

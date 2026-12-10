@@ -13,7 +13,10 @@
 <link href="../deps/IBM_Plex_Sans_Condensed-0.5.0/font.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="../deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="../pkgdown.js"></script><script src="../extra.js"></script><meta property="og:title" content="Lists">
+<script src="../deps/headroom-0.11.0/headroom.min.js"></script><script src="../deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="../deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="../deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="../deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="../deps/search-1.0.0/fuse.min.js"></script><script src="../deps/search-1.0.0/mark.min.js"></script><script src="lists_files/libs/quarto-html/popper.min.js"></script><script src="lists_files/libs/quarto-html/tippy.umd.min.js"></script><link href="lists_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="lists_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="lists_files/libs/tree-views-0.1.0/tree-views.css" rel="stylesheet">
+<!-- pkgdown --><script src="../pkgdown.js"></script><script src="../extra.js"></script><meta property="og:title" content="Lists">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -62,45 +65,46 @@
 
 
   </div>
-</nav><div class="container template-article">
-
-
-
-<link href="lists_files/tree-views-0.1.0/tree-views.css" rel="stylesheet">
+</nav><div class="container template-quarto">
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Lists</h1>
-            
-      
 
-      <div class="d-none name"><code>lists.Rmd</code></div>
+
+
+
+
+      <div class="d-none name"><code></code></div>
     </div>
 
-    
-    
-<div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+
+
+
+
+
+    <div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mjfrigaard.github.io/ttdviewer/">ttdviewer</a></span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://github.com/long39ng/listviewerlite" class="external-link">listviewerlite</a></span><span class="op">)</span></span></code></pre></div>
-<p>This vignette covers viewing list objects in the
-<code>ttdviewer</code> package.</p>
-<div class="section level2">
-<h2 id="list-object">List object<a class="anchor" aria-label="anchor" href="#list-object"></a>
+</div>
+<p>This vignette covers viewing list objects in the <code>ttdviewer</code> package.</p>
+<section class="level2"><h2 id="list-object">List object<a class="anchor" aria-label="anchor" href="#list-object"></a>
 </h2>
-<p>Below we’ll define a list with two <code>#TidyTuesday</code> datasets
-and store it in <code>ttd2</code>:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<p>Below we’ll define a list with two <code>#TidyTuesday</code> datasets and store it in <code>ttd2</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ttd2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_tt_data.html">load_tt_data</a></span><span class="op">(</span><span class="st">"Space Launches"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:48] Starting import for agencies.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/agencies.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:48] Successfully loaded agencies.csv</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:48] Starting import for launches.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/launches.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:48] Successfully loaded launches.csv</span></span></code></pre></div>
-<div class="section level3">
-<h3 id="ctr">ctr()<a class="anchor" aria-label="anchor" href="#ctr"></a>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:24] Starting import for agencies.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/agencies.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:24] Successfully loaded agencies.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:24] Starting import for launches.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/launches.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:24] Successfully loaded launches.csv</span></span></code></pre></div>
+</div>
+<section class="level3"><h3 id="ctr">ctr()<a class="anchor" aria-label="anchor" href="#ctr"></a>
 </h3>
-<p><code><a href="../reference/ctr.html">ctr()</a></code> is a custom folder tree function made with
-<code><a href="https://lobstr.r-lib.org/reference/tree.html" class="external-link">lobstr::tree()</a></code>:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<p><code><a href="../reference/ctr.html">ctr()</a></code> is a custom folder tree function made with <code><a href="https://lobstr.r-lib.org/reference/tree.html" class="external-link">lobstr::tree()</a></code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ctr</span> <span class="op">&lt;-</span> <span class="kw">function</span><span class="op">(</span><span class="va">x</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">as.list</a></span><span class="op">(</span><span class="op">)</span>, <span class="va">depth</span> <span class="op">=</span> <span class="fl">10L</span>, <span class="va">length</span> <span class="op">=</span> <span class="fl">50L</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="fu">lobstr</span><span class="fu">::</span><span class="fu"><a href="https://lobstr.r-lib.org/reference/tree.html" class="external-link">tree</a></span><span class="op">(</span><span class="va">x</span>,</span>
 <span>    max_depth <span class="op">=</span> <span class="va">depth</span>,</span>
@@ -113,49 +117,51 @@ and store it in <code>ttd2</code>:</p>
 <span>    val_printer <span class="op">=</span> <span class="fu">crayon</span><span class="fu">::</span><span class="va"><a href="http://r-lib.github.io/crayon/reference/crayon.html" class="external-link">green</a></span></span>
 <span>  <span class="op">)</span></span>
 <span><span class="op">}</span></span></code></pre></div>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/ctr.html">ctr</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">ttd2</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb5"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>&lt;list&gt;</span>
-<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>├─agencies.csv: S3&lt;spec_tbl_df/tbl_df/tbl/data.frame&gt;</span>
-<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a>│ ├─agency&lt;chr [74]&gt;: "RVSN", "UNKS", "NASA", "USAF", "AE", "AFSC", "VKSR", "CALT", "FKA", "SAST", ...</span>
-<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a>│ ├─count&lt;dbl [74]&gt;: 1528, 904, 469, 388, 258, 247, 200, 181, 128, 105, ...</span>
-<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a>│ ├─ucode&lt;chr [74]&gt;: "RVSN", "GUKOS", "NASA", "USAF", "AE", "AFSC", "GUKOS", "CALT", "MOM", "SBA", ...</span>
-<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a>│ ├─state_code&lt;chr [74]&gt;: "SU", "SU", "US", "US", "F", "US", "RU", "CN", "RU", "CN", ...</span>
-<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a>│ ├─type&lt;chr [74]&gt;: "O/LA", "O/LA", "O/LA/LV/PL/S", "O/LA/S", "O/LA", "LA", "O/LA", "LA/LV/PL/E", "O/LA", "O/LA/LV/PL", ...</span>
-<span id="cb5-8"><a href="#cb5-8" tabindex="-1"></a>│ ├─class&lt;chr [74]&gt;: "D", "D", "C", "D", "B", "D", "D", "C", "C", "B", ...</span>
-<span id="cb5-9"><a href="#cb5-9" tabindex="-1"></a>│ ├─tstart&lt;chr [74]&gt;: "1960", "1986 Apr 24", "1958 Oct  1", "1947 Sep 18", "1980 Mar 26", "1961 Apr  1", "1997 Jul", "1957 Nov 11", "2004", "1993", ...</span>
-<span id="cb5-10"><a href="#cb5-10" tabindex="-1"></a>│ ├─tstop&lt;chr [74]&gt;: "1991 Dec", "1991", "-", "-", "*", "1992 Jul  1", "2001 Jun  1", "-", "2016 Jan  1", "-", ...</span>
-<span id="cb5-11"><a href="#cb5-11" tabindex="-1"></a>│ ├─short_name&lt;chr [74]&gt;: "RVSN", "UNKS", "NASA", "USAF", "Arianespace", "AFSC", "VKS RVSN", "CALT", "Roskosmos", "SAST", ...</span>
-<span id="cb5-12"><a href="#cb5-12" tabindex="-1"></a>│ ├─name&lt;chr [74]&gt;: "Rakentiye Vo...", "Upravleniye...", "National Aer...", "United State...", "Arianespace,...", "US Air Force...", "Voenno-Kosmi...", "Zhongguo yun...", "Federal'noe...", "Shanghai han...", ...</span>
-<span id="cb5-13"><a href="#cb5-13" tabindex="-1"></a>│ ├─location&lt;chr [74]&gt;: "Mosvka?", "Moskva", "Washington,...", "Washington,...", "Paris-Evry,...", "El Segundo,...", "Mosvka-Solne...", "Beijing-Nanyuan", "Moskva", "Shanghai-Min...", ...</span>
-<span id="cb5-14"><a href="#cb5-14" tabindex="-1"></a>│ ├─longitude&lt;chr [74]&gt;: "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", ...</span>
-<span id="cb5-15"><a href="#cb5-15" tabindex="-1"></a>│ ├─latitude&lt;chr [74]&gt;: "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", ...</span>
-<span id="cb5-16"><a href="#cb5-16" tabindex="-1"></a>│ ├─error&lt;chr [74]&gt;: "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", ...</span>
-<span id="cb5-17"><a href="#cb5-17" tabindex="-1"></a>│ ├─parent&lt;chr [74]&gt;: "-", "MO", "-", "-", "-", "USAF", "RVSN", "CASC", "-", "CASC", ...</span>
-<span id="cb5-18"><a href="#cb5-18" tabindex="-1"></a>│ ├─short_english_name&lt;chr [74]&gt;: "-", "-", "-", "-", "Arianespace", "-", "-", "CALT", "-", "-", ...</span>
-<span id="cb5-19"><a href="#cb5-19" tabindex="-1"></a>│ ├─english_name&lt;chr [74]&gt;: "Strategic Ro...", "-", "-", "-", "-", "-", "Russian Mili...", "Chinese Acad...", "Roskosmos", "Shanghai Aca...", ...</span>
-<span id="cb5-20"><a href="#cb5-20" tabindex="-1"></a>│ ├─unicode_name&lt;chr [74]&gt;: "Ракетные вой...", "Управление н...", "National Aer...", "United State...", "Arianespace,...", "US Air Force...", "Военно-косми...", "中国运载火箭技术研究院", "Федеральное...", "上海航天技术研究院", ...</span>
-<span id="cb5-21"><a href="#cb5-21" tabindex="-1"></a>│ └─agency_type&lt;chr [74]&gt;: "state", "state", "state", "state", "private", "state", "state", "state", "state", "state", ...</span>
-<span id="cb5-22"><a href="#cb5-22" tabindex="-1"></a>└─launches.csv: S3&lt;spec_tbl_df/tbl_df/tbl/data.frame&gt;</span>
-<span id="cb5-23"><a href="#cb5-23" tabindex="-1"></a>  ├─tag&lt;chr [5,726]&gt;: "1967-065", "1967-080", "1967-096", "1968-042", "1968-092", "1969-062", "1970-012", "1970-070", "1971-012", "1971-054", ...</span>
-<span id="cb5-24"><a href="#cb5-24" tabindex="-1"></a>  ├─JD&lt;dbl [5,726]&gt;: 2439671.38, 2439725.7, 2439774.83, 2439999.69, 2440152.69, 2440425.69, 2440628.86, 2440832.86, 2440999.66, 2441111.08, ...</span>
-<span id="cb5-25"><a href="#cb5-25" tabindex="-1"></a>  ├─launch_date&lt;dbl [5,726]&gt;: 1967-06-29, 1967-08-23, 1967-10-11, 1968-05-23, 1968-10-23, 1969-07-23, 1970-02-11, 1970-09-03, 1971-02-17, 1971-06-08, ...</span>
-<span id="cb5-26"><a href="#cb5-26" tabindex="-1"></a>  ├─launch_year&lt;dbl [5,726]&gt;: 1967, 1967, 1967, 1968, 1968, 1969, 1970, 1970, 1971, 1971, ...</span>
-<span id="cb5-27"><a href="#cb5-27" tabindex="-1"></a>  ├─type&lt;chr [5,726]&gt;: "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", ...</span>
-<span id="cb5-28"><a href="#cb5-28" tabindex="-1"></a>  ├─variant&lt;chr [5,726]&gt;: "NA", "NA", "NA", "NA", "NA", "NA", "NA", "NA", "NA", "NA", ...</span>
-<span id="cb5-29"><a href="#cb5-29" tabindex="-1"></a>  ├─mission&lt;chr [5,726]&gt;: "Secor Type I...", "DAPP 3419", "DAPP 4417", "DAPP 5420", "DAPP 6422", "DAPP 7421", "DAPP Block 5...", "DAPP Block 5...", "DAPP Block 5...", "P70-1", ...</span>
-<span id="cb5-30"><a href="#cb5-30" tabindex="-1"></a>  ├─agency&lt;chr [5,726]&gt;: "US", "US", "US", "US", "US", "US", "US", "US", "US", "US", ...</span>
-<span id="cb5-31"><a href="#cb5-31" tabindex="-1"></a>  ├─state_code&lt;chr [5,726]&gt;: "US", "US", "US", "US", "US", "US", "US", "US", "US", "US", ...</span>
-<span id="cb5-32"><a href="#cb5-32" tabindex="-1"></a>  ├─category&lt;chr [5,726]&gt;: "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", ...</span>
-<span id="cb5-33"><a href="#cb5-33" tabindex="-1"></a>  └─agency_type&lt;chr [5,726]&gt;: "state", "state", "state", "state", "state", "state", "state", "state", "state", "state", ...</span></code></pre></div>
 </div>
-<div class="section level3">
-<h3 id="listviewerlitelistview">listviewerlite::listview()<a class="anchor" aria-label="anchor" href="#listviewerlitelistview"></a>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/ctr.html">ctr</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">ttd2</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>&lt;list&gt;</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>├─agencies.csv: S3&lt;spec_tbl_df/tbl_df/tbl/data.frame&gt;</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>│ ├─agency&lt;chr [74]&gt;: "RVSN", "UNKS", "NASA", "USAF", "AE", "AFSC", "VKSR", "CALT", "FKA", "SAST", ...</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>│ ├─count&lt;dbl [74]&gt;: 1528, 904, 469, 388, 258, 247, 200, 181, 128, 105, ...</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>│ ├─ucode&lt;chr [74]&gt;: "RVSN", "GUKOS", "NASA", "USAF", "AE", "AFSC", "GUKOS", "CALT", "MOM", "SBA", ...</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>│ ├─state_code&lt;chr [74]&gt;: "SU", "SU", "US", "US", "F", "US", "RU", "CN", "RU", "CN", ...</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>│ ├─type&lt;chr [74]&gt;: "O/LA", "O/LA", "O/LA/LV/PL/S", "O/LA/S", "O/LA", "LA", "O/LA", "LA/LV/PL/E", "O/LA", "O/LA/LV/PL", ...</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>│ ├─class&lt;chr [74]&gt;: "D", "D", "C", "D", "B", "D", "D", "C", "C", "B", ...</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>│ ├─tstart&lt;chr [74]&gt;: "1960", "1986 Apr 24", "1958 Oct  1", "1947 Sep 18", "1980 Mar 26", "1961 Apr  1", "1997 Jul", "1957 Nov 11", "2004", "1993", ...</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>│ ├─tstop&lt;chr [74]&gt;: "1991 Dec", "1991", "-", "-", "*", "1992 Jul  1", "2001 Jun  1", "-", "2016 Jan  1", "-", ...</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>│ ├─short_name&lt;chr [74]&gt;: "RVSN", "UNKS", "NASA", "USAF", "Arianespace", "AFSC", "VKS RVSN", "CALT", "Roskosmos", "SAST", ...</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>│ ├─name&lt;chr [74]&gt;: "Rakentiye Vo...", "Upravleniye...", "National Aer...", "United State...", "Arianespace,...", "US Air Force...", "Voenno-Kosmi...", "Zhongguo yun...", "Federal'noe...", "Shanghai han...", ...</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>│ ├─location&lt;chr [74]&gt;: "Mosvka?", "Moskva", "Washington,...", "Washington,...", "Paris-Evry,...", "El Segundo,...", "Mosvka-Solne...", "Beijing-Nanyuan", "Moskva", "Shanghai-Min...", ...</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>│ ├─longitude&lt;chr [74]&gt;: "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", ...</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>│ ├─latitude&lt;chr [74]&gt;: "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", ...</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>│ ├─error&lt;chr [74]&gt;: "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", ...</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>│ ├─parent&lt;chr [74]&gt;: "-", "MO", "-", "-", "-", "USAF", "RVSN", "CASC", "-", "CASC", ...</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>│ ├─short_english_name&lt;chr [74]&gt;: "-", "-", "-", "-", "Arianespace", "-", "-", "CALT", "-", "-", ...</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>│ ├─english_name&lt;chr [74]&gt;: "Strategic Ro...", "-", "-", "-", "-", "-", "Russian Mili...", "Chinese Acad...", "Roskosmos", "Shanghai Aca...", ...</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>│ ├─unicode_name&lt;chr [74]&gt;: "Ракетные вой...", "Управление н...", "National Aer...", "United State...", "Arianespace,...", "US Air Force...", "Военно-косми...", "中国运载火箭技术研究院", "Федеральное...", "上海航天技术研究院", ...</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>│ └─agency_type&lt;chr [74]&gt;: "state", "state", "state", "state", "private", "state", "state", "state", "state", "state", ...</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>└─launches.csv: S3&lt;spec_tbl_df/tbl_df/tbl/data.frame&gt;</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  ├─tag&lt;chr [5,726]&gt;: "1967-065", "1967-080", "1967-096", "1968-042", "1968-092", "1969-062", "1970-012", "1970-070", "1971-012", "1971-054", ...</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  ├─JD&lt;dbl [5,726]&gt;: 2439671.38, 2439725.7, 2439774.83, 2439999.69, 2440152.69, 2440425.69, 2440628.86, 2440832.86, 2440999.66, 2441111.08, ...</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>  ├─launch_date&lt;dbl [5,726]&gt;: 1967-06-29, 1967-08-23, 1967-10-11, 1968-05-23, 1968-10-23, 1969-07-23, 1970-02-11, 1970-09-03, 1971-02-17, 1971-06-08, ...</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>  ├─launch_year&lt;dbl [5,726]&gt;: 1967, 1967, 1967, 1968, 1968, 1969, 1970, 1970, 1971, 1971, ...</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>  ├─type&lt;chr [5,726]&gt;: "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", "Thor Burner 2", ...</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>  ├─variant&lt;chr [5,726]&gt;: "NA", "NA", "NA", "NA", "NA", "NA", "NA", "NA", "NA", "NA", ...</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>  ├─mission&lt;chr [5,726]&gt;: "Secor Type I...", "DAPP 3419", "DAPP 4417", "DAPP 5420", "DAPP 6422", "DAPP 7421", "DAPP Block 5...", "DAPP Block 5...", "DAPP Block 5...", "P70-1", ...</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>  ├─agency&lt;chr [5,726]&gt;: "US", "US", "US", "US", "US", "US", "US", "US", "US", "US", ...</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>  ├─state_code&lt;chr [5,726]&gt;: "US", "US", "US", "US", "US", "US", "US", "US", "US", "US", ...</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>  ├─category&lt;chr [5,726]&gt;: "O", "O", "O", "O", "O", "O", "O", "O", "O", "O", ...</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  └─agency_type&lt;chr [5,726]&gt;: "state", "state", "state", "state", "state", "state", "state", "state", "state", "state", ...</span></code></pre></div>
+</section><section class="level3"><h3 id="listviewerlitelistview">listviewerlite::listview()<a class="anchor" aria-label="anchor" href="#listviewerlitelistview"></a>
 </h3>
-<p>The <code><a href="https://long39ng.github.io/listviewerlite/reference/listview.html" class="external-link">listview()</a></code> from <code>listviewerlite</code> provides
-an HTML collapsible object:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<p>The <code><a href="https://long39ng.github.io/listviewerlite/reference/listview.html" class="external-link">listview()</a></code> from <code>listviewerlite</code> provides an HTML collapsible object:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">listviewerlite</span><span class="fu">::</span><span class="fu"><a href="https://long39ng.github.io/listviewerlite/reference/listview.html" class="external-link">listview</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">ttd2</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
 <ul class="tree">
 <li>
 <details open="true"><summary><span>
@@ -392,51 +398,56 @@ agency_type
 </li>
 </ul>
 </div>
-<div class="section level3">
-<h3 id="three-datasets">Three datasets<a class="anchor" aria-label="anchor" href="#three-datasets"></a>
+</div>
+</section><section class="level3"><h3 id="three-datasets">Three datasets<a class="anchor" aria-label="anchor" href="#three-datasets"></a>
 </h3>
-<p>Below we create a list with three <code>#TidyTuesday</code> datasets
-and store it in <code>ttd3</code>:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<p>Below we create a list with three <code>#TidyTuesday</code> datasets and store it in <code>ttd3</code>:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ttd3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_tt_data.html">load_tt_data</a></span><span class="op">(</span><span class="st">"Moore’s Law"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:49] Starting import for cpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/cpu.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:49] Successfully loaded cpu.csv</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:49] Starting import for gpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/gpu.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:49] Successfully loaded gpu.csv</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 07:21:49] Starting import for ram.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/ram.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 07:21:49] Successfully loaded ram.csv</span></span></code></pre></div>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:24] Starting import for cpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/cpu.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:24] Successfully loaded cpu.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:24] Starting import for gpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/gpu.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:24] Successfully loaded gpu.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-10 08:35:24] Starting import for ram.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/ram.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-10 08:35:24] Successfully loaded ram.csv</span></span></code></pre></div>
+</div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/ctr.html">ctr</a></span><span class="op">(</span>x <span class="op">=</span> <span class="va">ttd3</span><span class="op">)</span></span></code></pre></div>
-<div class="sourceCode" id="cb9"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>&lt;list&gt;</span>
-<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a>├─cpu.csv: S3&lt;spec_tbl_df/tbl_df/tbl/data.frame&gt;</span>
-<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a>│ ├─processor&lt;chr [176]&gt;: "MP944 (20-bi...", "Intel 4004 (...", "Intel 8008 (...", "NEC μCOM-4 (...", "Toshiba TLCS...", "Intel 4040 (...", "Motorola 680...", "Intel 8080 (...", "TMS 1000 (4-...", "MOS Technolo...", ...</span>
-<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a>│ ├─transistor_count&lt;dbl [176]&gt;: NA, 2250, 3500, 2500, 2800, 3000, 4100, 6000, 8000, 4528, ...</span>
-<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a>│ ├─date_of_introduction&lt;dbl [176]&gt;: 1970, 1971, 1972, 1973, 1973, 1974, 1974, 1974, 1974, 1975, ...</span>
-<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a>│ ├─designer&lt;chr [176]&gt;: "Garrett AiRe...", "Intel", "Intel", "NEC", "Toshiba", "Intel", "Motorola", "Intel", "Texas Instru...", "MOS Technology", ...</span>
-<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a>│ ├─process&lt;dbl [176]&gt;: NA, 10000, 10000, 7500, 6000, 10000, 6000, 6000, 8000, 8000, ...</span>
-<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a>│ └─area&lt;dbl [176]&gt;: NA, 12, 14, NA, 32, 12, 16, 20, 11, 21, ...</span>
-<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a>├─gpu.csv: S3&lt;spec_tbl_df/tbl_df/tbl/data.frame&gt;</span>
-<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a>│ ├─processor&lt;chr [112]&gt;: "µPD7220 GDC", "ARTC HD63484", "YM7101 VDP", "Tom &amp; Jerry", "VDP1", "Sony GPU", "NV1", "Reality Copr...", "PowerVR", "Voodoo Graphics", ...</span>
-<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a>│ ├─transistor_count&lt;dbl [112]&gt;: 40000, 60000, 1e+05, 750000, 1e+06, 1e+06, 1e+06, 2600000, 1200000, 1e+06, ...</span>
-<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a>│ ├─date_of_introduction&lt;dbl [112]&gt;: 1982, 1984, 1988, 1993, 1994, 1994, 1995, 1996, 1996, 1996, ...</span>
-<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a>│ ├─designer_s&lt;chr [112]&gt;: "NEC", "Hitachi", "Sega", "Flare", "Sega", "Toshiba", "Nvidia, Sega", "SGI", "VideoLogic", "3dfx", ...</span>
-<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a>│ ├─manufacturer_s&lt;chr [112]&gt;: "NEC", "Hitachi", "Yamaha", "IBM", "Hitachi", "LSI", "SGS", "NEC", "NEC", "TSMC", ...</span>
-<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a>│ ├─process&lt;dbl [112]&gt;: 5000, NA, NA, NA, 500, 500, 500, 350, 350, 500, ...</span>
-<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a>│ ├─area&lt;dbl [112]&gt;: NA, NA, NA, NA, NA, NA, 90, 81, NA, NA, ...</span>
-<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a>│ └─ref&lt;chr [112]&gt;: "[107]", "[108]", "[109]", "[109]", "[110][111]", "[112][113][114]", "[110]", "[115]", "[116]", "[117][118]", ...</span>
-<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a>└─ram.csv: S3&lt;spec_tbl_df/tbl_df/tbl/data.frame&gt;</span>
-<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a>  ├─chip_name&lt;chr [47]&gt;: "N/A", "N/A", "?", "SP95", "TMC3162", "?", "?", "?", "?", "1101", ...</span>
-<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a>  ├─capacity_bits&lt;dbl [47]&gt;: 1, 1, 8, 16, 16, NA, 256, 64, 144, 256, ...</span>
-<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a>  ├─bit_units&lt;chr [47]&gt;: "Bits", "Bits", "Bits", "Bits", "Bits", "NA", "Bits", "Bits", "Bits", "Bits", ...</span>
-<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a>  ├─ram_type&lt;chr [47]&gt;: "SRAM (cell)", "DRAM (cell)", "SRAM (bipolar)", "SRAM (bipolar)", "SRAM (TTL)", "SRAM (MOS)", "DRAM (IC)", "SRAM (PMOS)", "SRAM (NMOS)", "SRAM (PMOS)", ...</span>
-<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a>  ├─transistor_count&lt;dbl [47]&gt;: 6, 1, 48, 80, 96, NA, 256, 384, 864, 1536, ...</span>
-<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a>  ├─date_of_introduction&lt;dbl [47]&gt;: 1963, 1965, 1965, 1965, 1966, 1966, 1968, 1968, 1968, 1969, ...</span>
-<span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a>  ├─manufacturer_s&lt;chr [47]&gt;: "Fairchild", "Toshiba", "SDS, Signetics", "IBM", "Transitron", "NEC", "Fairchild", "Fairchild", "NEC", "Intel", ...</span>
-<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a>  ├─process&lt;dbl [47]&gt;: NA, NA, NA, NA, NA, NA, NA, NA, NA, 12000, ...</span>
-<span id="cb9-27"><a href="#cb9-27" tabindex="-1"></a>  ├─area&lt;dbl [47]&gt;: NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, ...</span>
-<span id="cb9-28"><a href="#cb9-28" tabindex="-1"></a>  └─ref&lt;chr [47]&gt;: "[162]", "[163][164]", "[162]", "[165]", "[160]", "[159]", "[160]", "[159]", "[159]", "[166][167][168]", ...</span></code></pre></div>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+</div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode default"><code class="sourceCode default"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>&lt;list&gt;</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>├─cpu.csv: S3&lt;spec_tbl_df/tbl_df/tbl/data.frame&gt;</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>│ ├─processor&lt;chr [176]&gt;: "MP944 (20-bi...", "Intel 4004 (...", "Intel 8008 (...", "NEC μCOM-4 (...", "Toshiba TLCS...", "Intel 4040 (...", "Motorola 680...", "Intel 8080 (...", "TMS 1000 (4-...", "MOS Technolo...", ...</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>│ ├─transistor_count&lt;dbl [176]&gt;: NA, 2250, 3500, 2500, 2800, 3000, 4100, 6000, 8000, 4528, ...</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>│ ├─date_of_introduction&lt;dbl [176]&gt;: 1970, 1971, 1972, 1973, 1973, 1974, 1974, 1974, 1974, 1975, ...</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>│ ├─designer&lt;chr [176]&gt;: "Garrett AiRe...", "Intel", "Intel", "NEC", "Toshiba", "Intel", "Motorola", "Intel", "Texas Instru...", "MOS Technology", ...</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>│ ├─process&lt;dbl [176]&gt;: NA, 10000, 10000, 7500, 6000, 10000, 6000, 6000, 8000, 8000, ...</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>│ └─area&lt;dbl [176]&gt;: NA, 12, 14, NA, 32, 12, 16, 20, 11, 21, ...</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>├─gpu.csv: S3&lt;spec_tbl_df/tbl_df/tbl/data.frame&gt;</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>│ ├─processor&lt;chr [112]&gt;: "µPD7220 GDC", "ARTC HD63484", "YM7101 VDP", "Tom &amp; Jerry", "VDP1", "Sony GPU", "NV1", "Reality Copr...", "PowerVR", "Voodoo Graphics", ...</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>│ ├─transistor_count&lt;dbl [112]&gt;: 40000, 60000, 1e+05, 750000, 1e+06, 1e+06, 1e+06, 2600000, 1200000, 1e+06, ...</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>│ ├─date_of_introduction&lt;dbl [112]&gt;: 1982, 1984, 1988, 1993, 1994, 1994, 1995, 1996, 1996, 1996, ...</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>│ ├─designer_s&lt;chr [112]&gt;: "NEC", "Hitachi", "Sega", "Flare", "Sega", "Toshiba", "Nvidia, Sega", "SGI", "VideoLogic", "3dfx", ...</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>│ ├─manufacturer_s&lt;chr [112]&gt;: "NEC", "Hitachi", "Yamaha", "IBM", "Hitachi", "LSI", "SGS", "NEC", "NEC", "TSMC", ...</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>│ ├─process&lt;dbl [112]&gt;: 5000, NA, NA, NA, 500, 500, 500, 350, 350, 500, ...</span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>│ ├─area&lt;dbl [112]&gt;: NA, NA, NA, NA, NA, NA, 90, 81, NA, NA, ...</span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>│ └─ref&lt;chr [112]&gt;: "[107]", "[108]", "[109]", "[109]", "[110][111]", "[112][113][114]", "[110]", "[115]", "[116]", "[117][118]", ...</span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>└─ram.csv: S3&lt;spec_tbl_df/tbl_df/tbl/data.frame&gt;</span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>  ├─chip_name&lt;chr [47]&gt;: "N/A", "N/A", "?", "SP95", "TMC3162", "?", "?", "?", "?", "1101", ...</span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  ├─capacity_bits&lt;dbl [47]&gt;: 1, 1, 8, 16, 16, NA, 256, 64, 144, 256, ...</span>
+<span id="cb9-21"><a href="#cb9-21" aria-hidden="true" tabindex="-1"></a>  ├─bit_units&lt;chr [47]&gt;: "Bits", "Bits", "Bits", "Bits", "Bits", "NA", "Bits", "Bits", "Bits", "Bits", ...</span>
+<span id="cb9-22"><a href="#cb9-22" aria-hidden="true" tabindex="-1"></a>  ├─ram_type&lt;chr [47]&gt;: "SRAM (cell)", "DRAM (cell)", "SRAM (bipolar)", "SRAM (bipolar)", "SRAM (TTL)", "SRAM (MOS)", "DRAM (IC)", "SRAM (PMOS)", "SRAM (NMOS)", "SRAM (PMOS)", ...</span>
+<span id="cb9-23"><a href="#cb9-23" aria-hidden="true" tabindex="-1"></a>  ├─transistor_count&lt;dbl [47]&gt;: 6, 1, 48, 80, 96, NA, 256, 384, 864, 1536, ...</span>
+<span id="cb9-24"><a href="#cb9-24" aria-hidden="true" tabindex="-1"></a>  ├─date_of_introduction&lt;dbl [47]&gt;: 1963, 1965, 1965, 1965, 1966, 1966, 1968, 1968, 1968, 1969, ...</span>
+<span id="cb9-25"><a href="#cb9-25" aria-hidden="true" tabindex="-1"></a>  ├─manufacturer_s&lt;chr [47]&gt;: "Fairchild", "Toshiba", "SDS, Signetics", "IBM", "Transitron", "NEC", "Fairchild", "Fairchild", "NEC", "Intel", ...</span>
+<span id="cb9-26"><a href="#cb9-26" aria-hidden="true" tabindex="-1"></a>  ├─process&lt;dbl [47]&gt;: NA, NA, NA, NA, NA, NA, NA, NA, NA, 12000, ...</span>
+<span id="cb9-27"><a href="#cb9-27" aria-hidden="true" tabindex="-1"></a>  ├─area&lt;dbl [47]&gt;: NA, NA, NA, NA, NA, NA, NA, NA, NA, NA, ...</span>
+<span id="cb9-28"><a href="#cb9-28" aria-hidden="true" tabindex="-1"></a>  └─ref&lt;chr [47]&gt;: "[162]", "[163][164]", "[162]", "[165]", "[160]", "[159]", "[160]", "[159]", "[159]", "[166][167][168]", ...</span></code></pre></div>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">listviewerlite</span><span class="fu">::</span><span class="fu"><a href="https://long39ng.github.io/listviewerlite/reference/listview.html" class="external-link">listview</a></span><span class="op">(</span><span class="va">ttd3</span><span class="op">)</span></span></code></pre></div>
+<div class="cell-output-display">
 <ul class="tree">
 <li>
 <details open="true"><summary><span>
@@ -640,10 +651,155 @@ ref
 </ul>
 </div>
 </div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
+</section></section><script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'light-border',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config);
+    }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script></main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
 </div>
-
 
 
     <footer><div class="pkgdown-footer-left">
