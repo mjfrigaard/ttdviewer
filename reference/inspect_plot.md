@@ -44,73 +44,73 @@ Invisibly returns `NULL`. Called for side effects (plots are displayed).
 
 ``` r
 ttd <- load_tt_data("Moore’s Law")
-#> INFO [2026-12-10 08:32:52] Starting import for cpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/cpu.csv
-#> SUCCESS [2026-12-10 08:32:52] Successfully loaded cpu.csv
-#> INFO [2026-12-10 08:32:52] Starting import for gpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/gpu.csv
-#> SUCCESS [2026-12-10 08:32:53] Successfully loaded gpu.csv
-#> INFO [2026-12-10 08:32:53] Starting import for ram.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/ram.csv
-#> SUCCESS [2026-12-10 08:32:53] Successfully loaded ram.csv
+#> INFO [2026-12-16 19:13:01] Starting import for cpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/cpu.csv
+#> SUCCESS [2026-12-16 19:13:02] Successfully loaded cpu.csv
+#> INFO [2026-12-16 19:13:02] Starting import for gpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/gpu.csv
+#> SUCCESS [2026-12-16 19:13:02] Successfully loaded gpu.csv
+#> INFO [2026-12-16 19:13:02] Starting import for ram.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/ram.csv
+#> SUCCESS [2026-12-16 19:13:02] Successfully loaded ram.csv
 
 inspect_plot(ttd)
-#> INFO [2026-12-10 08:32:53] inspect_plot(): starting analysis
-#> INFO [2026-12-10 08:32:53] Beginning plot type 'types'
+#> INFO [2026-12-16 19:13:02] inspect_plot(): starting analysis
+#> INFO [2026-12-16 19:13:02] Beginning plot type 'types'
 
 
 
-#> SUCCESS [2026-12-10 08:32:54] Completed plot type 'types'
-#> INFO [2026-12-10 08:32:54] Beginning plot type 'mem'
+#> SUCCESS [2026-12-16 19:13:03] Completed plot type 'types'
+#> INFO [2026-12-16 19:13:03] Beginning plot type 'mem'
 
 
 
-#> SUCCESS [2026-12-10 08:32:55] Completed plot type 'mem'
-#> INFO [2026-12-10 08:32:55] Beginning plot type 'na'
+#> SUCCESS [2026-12-16 19:13:04] Completed plot type 'mem'
+#> INFO [2026-12-16 19:13:04] Beginning plot type 'na'
 
 
 
-#> SUCCESS [2026-12-10 08:32:55] Completed plot type 'na'
-#> INFO [2026-12-10 08:32:55] Beginning plot type 'cor'
+#> SUCCESS [2026-12-16 19:13:04] Completed plot type 'na'
+#> INFO [2026-12-16 19:13:04] Beginning plot type 'cor'
 
 
 
-#> SUCCESS [2026-12-10 08:32:56] Completed plot type 'cor'
-#> INFO [2026-12-10 08:32:56] Beginning plot type 'imb'
+#> SUCCESS [2026-12-16 19:13:05] Completed plot type 'cor'
+#> INFO [2026-12-16 19:13:05] Beginning plot type 'imb'
 
 
 
-#> SUCCESS [2026-12-10 08:32:56] Completed plot type 'imb'
-#> INFO [2026-12-10 08:32:56] Beginning plot type 'num'
+#> SUCCESS [2026-12-16 19:13:05] Completed plot type 'imb'
+#> INFO [2026-12-16 19:13:05] Beginning plot type 'num'
 
 
 
-#> SUCCESS [2026-12-10 08:32:57] Completed plot type 'num'
-#> INFO [2026-12-10 08:32:57] Beginning plot type 'cat'
+#> SUCCESS [2026-12-16 19:13:06] Completed plot type 'num'
+#> INFO [2026-12-16 19:13:06] Beginning plot type 'cat'
 
 
 
-#> SUCCESS [2026-12-10 08:32:58] Completed plot type 'cat'
-#> SUCCESS [2026-12-10 08:32:58] inspect_plot(): all requested plots finished
+#> SUCCESS [2026-12-16 19:13:07] Completed plot type 'cat'
+#> SUCCESS [2026-12-16 19:13:07] inspect_plot(): all requested plots finished
 #> NULL
 inspect_plot(ttd, plots = c("types", "mem"))
-#> INFO [2026-12-10 08:32:58] inspect_plot(): starting analysis
-#> INFO [2026-12-10 08:32:58] Beginning plot type 'types'
+#> INFO [2026-12-16 19:13:07] inspect_plot(): starting analysis
+#> INFO [2026-12-16 19:13:07] Beginning plot type 'types'
 
 
 
-#> SUCCESS [2026-12-10 08:32:59] Completed plot type 'types'
-#> INFO [2026-12-10 08:32:59] Beginning plot type 'mem'
+#> SUCCESS [2026-12-16 19:13:07] Completed plot type 'types'
+#> INFO [2026-12-16 19:13:07] Beginning plot type 'mem'
 
 
 
-#> SUCCESS [2026-12-10 08:32:59] Completed plot type 'mem'
-#> SUCCESS [2026-12-10 08:32:59] inspect_plot(): all requested plots finished
+#> SUCCESS [2026-12-16 19:13:08] Completed plot type 'mem'
+#> SUCCESS [2026-12-16 19:13:08] inspect_plot(): all requested plots finished
 #> NULL
 inspect_plot(ttd, plots = "cor")
-#> INFO [2026-12-10 08:32:59] inspect_plot(): starting analysis
-#> INFO [2026-12-10 08:32:59] Beginning plot type 'cor'
+#> INFO [2026-12-16 19:13:08] inspect_plot(): starting analysis
+#> INFO [2026-12-16 19:13:08] Beginning plot type 'cor'
 
 
 
-#> SUCCESS [2026-12-10 08:33:00] Completed plot type 'cor'
-#> SUCCESS [2026-12-10 08:33:00] inspect_plot(): all requested plots finished
+#> SUCCESS [2026-12-16 19:13:08] Completed plot type 'cor'
+#> SUCCESS [2026-12-16 19:13:08] inspect_plot(): all requested plots finished
 #> NULL
 ```

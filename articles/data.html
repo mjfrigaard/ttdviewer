@@ -130,7 +130,7 @@
 <span><span class="co">#&gt;   .. ..   hex = col_character(),</span></span>
 <span><span class="co">#&gt;   .. ..   rank = col_double()</span></span>
 <span><span class="co">#&gt;   .. .. )</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x55e4bee26c60&gt; </span></span>
+<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x564270097850&gt; </span></span>
 <span><span class="co">#&gt;  $ color_ranks: spc_tbl_ [949 × 3] (S3: spec_tbl_df/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ color: chr [1:949] "purple" "green" "blue" "pink" ...</span></span>
 <span><span class="co">#&gt;   ..$ rank : num [1:949] 1 2 3 4 5 6 7 8 9 10 ...</span></span>
@@ -141,7 +141,7 @@
 <span><span class="co">#&gt;   .. ..   rank = col_double(),</span></span>
 <span><span class="co">#&gt;   .. ..   hex = col_character()</span></span>
 <span><span class="co">#&gt;   .. .. )</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x55e4b7a17ab0&gt; </span></span>
+<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x56426fd2fb00&gt; </span></span>
 <span><span class="co">#&gt;  $ users      : spc_tbl_ [152,401 × 5] (S3: spec_tbl_df/tbl_df/tbl/data.frame)</span></span>
 <span><span class="co">#&gt;   ..$ user_id     : num [1:152401] 1 2 3 4 5 6 7 8 9 10 ...</span></span>
 <span><span class="co">#&gt;   ..$ monitor     : chr [1:152401] "LCD" "LCD" "LCD" "LCD" ...</span></span>
@@ -156,15 +156,15 @@
 <span><span class="co">#&gt;   .. ..   colorblind = col_double(),</span></span>
 <span><span class="co">#&gt;   .. ..   spam_prob = col_double()</span></span>
 <span><span class="co">#&gt;   .. .. )</span></span>
-<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x55e4b7538200&gt; </span></span>
+<span><span class="co">#&gt;   ..- attr(*, "problems")=&lt;pointer: 0x5642784e9fb0&gt; </span></span>
 <span><span class="co">#&gt;  - attr(*, ".tt")= 'tt' chr [1:3] "answers.csv" "color_ranks.csv" "users.csv"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, ".files")='data.frame':    3 obs. of  3 variables:</span></span>
 <span><span class="co">#&gt;   .. ..$ data_files: chr [1:3] "answers.csv" "color_ranks.csv" "users.csv"</span></span>
 <span><span class="co">#&gt;   .. ..$ data_type : chr [1:3] "csv" "csv" "csv"</span></span>
 <span><span class="co">#&gt;   .. ..$ delim     : chr [1:3] "," "," ","</span></span>
 <span><span class="co">#&gt;   ..- attr(*, ".readme")=List of 2</span></span>
-<span><span class="co">#&gt;   .. ..$ node:&lt;pointer: 0x55e4b5216810&gt; </span></span>
-<span><span class="co">#&gt;   .. ..$ doc :&lt;pointer: 0x55e4b79380e0&gt; </span></span>
+<span><span class="co">#&gt;   .. ..$ node:&lt;pointer: 0x5642712898b0&gt; </span></span>
+<span><span class="co">#&gt;   .. ..$ doc :&lt;pointer: 0x5642703cabd0&gt; </span></span>
 <span><span class="co">#&gt;   .. ..- attr(*, "class")= chr [1:2] "xml_document" "xml_node"</span></span>
 <span><span class="co">#&gt;   ..- attr(*, ".date")= Date[1:1], format: "2025-07-08"</span></span>
 <span><span class="co">#&gt;  - attr(*, "class")= chr "tt_data"</span></span></code></pre></div>
@@ -197,45 +197,38 @@
 <span><span class="co">#&gt;   ..$ data_type : chr [1:3] "csv" "csv" "csv"</span></span>
 <span><span class="co">#&gt;   ..$ delim     : chr [1:3] "," "," ","</span></span>
 <span><span class="co">#&gt;  - attr(*, ".readme")=List of 2</span></span>
-<span><span class="co">#&gt;   ..$ node:&lt;pointer: 0x55e4b5216810&gt; </span></span>
-<span><span class="co">#&gt;   ..$ doc :&lt;pointer: 0x55e4b79380e0&gt; </span></span>
+<span><span class="co">#&gt;   ..$ node:&lt;pointer: 0x5642712898b0&gt; </span></span>
+<span><span class="co">#&gt;   ..$ doc :&lt;pointer: 0x5642703cabd0&gt; </span></span>
 <span><span class="co">#&gt;   ..- attr(*, "class")= chr [1:2] "xml_document" "xml_node"</span></span>
 <span><span class="co">#&gt;  - attr(*, ".date")= Date[1:1], format: "2025-07-08"</span></span></code></pre></div>
 </div>
-<ul>
-<li>
-<p>a small <code>.files</code> dataset with <code>data_files</code>, <code>data_type</code> and <code>delim</code></p>
-<p>::: {.cell}</p>
+<p>The <code>.files</code> attribute is a small dataset with <code>data_files</code>, <code>data_type</code>, and <code>delim</code>:</p>
+<div class="cell">
 <div class="sourceCode cell-code" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">tt_data</span>, <span class="st">".tt"</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="st">".files"</span><span class="op">)</span></span>
 <span><span class="co">#&gt;          data_files data_type delim</span></span>
-<span><span class="co">#&gt; 138     answers.csv       csv     ,</span></span>
-<span><span class="co">#&gt; 139 color_ranks.csv       csv     ,</span></span>
-<span><span class="co">#&gt; 140       users.csv       csv     ,</span></span></code></pre></div>
-<p>:::</p>
-</li>
-<li>
-<p>the <code>.readme</code> list (as <code>html_document</code>), and</p>
-<p>::: {.cell}</p>
+<span><span class="co">#&gt; 139     answers.csv       csv     ,</span></span>
+<span><span class="co">#&gt; 140 color_ranks.csv       csv     ,</span></span>
+<span><span class="co">#&gt; 141       users.csv       csv     ,</span></span></code></pre></div>
+</div>
+<p>The <code>.readme</code> attribute is the README as an <code>html_document</code>:</p>
+<div class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">tt_data</span>, <span class="st">".tt"</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="st">".readme"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; {html_document}</span></span>
 <span><span class="co">#&gt; &lt;html&gt;</span></span>
 <span><span class="co">#&gt; [1] &lt;body&gt;&lt;div id="file" class="md" data-path="data/2025/2025-07-08/readme.md ...</span></span></code></pre></div>
-<p>:::</p>
-</li>
-<li>
-<p>the <code>.date</code> we passed to <code>tt_load</code></p>
-<p>::: {.cell}</p>
+</div>
+<p>The <code>.date</code> attribute is the date we passed to <code><a href="https://dslc-io.github.io/tidytuesdayR/reference/tt_load.html" class="external-link">tt_load()</a></code>:</p>
+<div class="cell">
 <div class="sourceCode cell-code" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">tt_data</span>, <span class="st">".tt"</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="st">".date"</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "2025-07-08"</span></span></code></pre></div>
-<p>:::</p>
-</li>
-</ul></section><section class="level3"><h3 id="ttmeta">
+</div>
+</section><section class="level3"><h3 id="ttmeta">
 <a href="https://r4ds.github.io/ttmeta/" class="external-link">ttmeta</a><a class="anchor" aria-label="anchor" href="#ttmeta"></a>
 </h3>
 <p>The <a href="https://r4ds.github.io/ttmeta/" class="external-link"><code>ttmeta</code></a> package provides, “<em>a summary of each weekly TidyTuesday post, information about the articles and data sources linked in those posts, and details about the datasets themselves, including variable names and classes.</em>”</p>
@@ -251,7 +244,7 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb13"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">tt_meta</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 101</span></span>
+<span><span class="co">#&gt; Rows: 102</span></span>
 <span><span class="co">#&gt; Columns: 8</span></span>
 <span><span class="co">#&gt; $ year          &lt;int&gt; 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 2025, 20…</span></span>
 <span><span class="co">#&gt; $ week          &lt;int&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1…</span></span>
@@ -282,7 +275,7 @@
 <span>    week <span class="op">=</span> <span class="va">Week</span>,</span>
 <span>    date <span class="op">=</span> <span class="va">Date</span></span>
 <span>  <span class="op">)</span> </span>
-<span><span class="co">#&gt; Rows: 905 Columns: 6</span></span>
+<span><span class="co">#&gt; Rows: 906 Columns: 6</span></span>
 <span><span class="co">#&gt; ── Column specification ────────────────────────────────────────────────────────</span></span>
 <span><span class="co">#&gt; Delimiter: ","</span></span>
 <span><span class="co">#&gt; chr  (3): data_files, data_type, delim</span></span>
@@ -292,12 +285,12 @@
 <span><span class="co">#&gt; ℹ Use `spec()` to retrieve the full column specification for this data.</span></span>
 <span><span class="co">#&gt; ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</span></span>
 <span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">tt_github_urls</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 905</span></span>
+<span><span class="co">#&gt; Rows: 906</span></span>
 <span><span class="co">#&gt; Columns: 7</span></span>
-<span><span class="co">#&gt; $ week       &lt;dbl&gt; 49, 48, 47, 47, 47, 46, 45, 45, 45, 44, 44, 44, 43, 43, 42,…</span></span>
-<span><span class="co">#&gt; $ date       &lt;date&gt; 2026-12-08, 2026-12-01, 2026-11-24, 2026-11-24, 2026-11-24…</span></span>
+<span><span class="co">#&gt; $ week       &lt;dbl&gt; 50, 49, 48, 47, 47, 47, 46, 45, 45, 45, 44, 44, 44, 43, 43,…</span></span>
+<span><span class="co">#&gt; $ date       &lt;date&gt; 2026-12-15, 2026-12-08, 2026-12-01, 2026-11-24, 2026-11-24…</span></span>
 <span><span class="co">#&gt; $ year       &lt;dbl&gt; 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026,…</span></span>
-<span><span class="co">#&gt; $ data_files &lt;chr&gt; "shelter_lifesaving.csv", "catholic_miracles.csv", "locatio…</span></span>
+<span><span class="co">#&gt; $ data_files &lt;chr&gt; "clean_table.csv", "shelter_lifesaving.csv", "catholic_mira…</span></span>
 <span><span class="co">#&gt; $ data_type  &lt;chr&gt; "csv", "csv", "csv", "csv", "csv", "csv", "csv", "csv", "cs…</span></span>
 <span><span class="co">#&gt; $ delim      &lt;chr&gt; ",", ",", ",", ",", ",", ",", ",", ",", ",", ",", ",", ",",…</span></span>
 <span><span class="co">#&gt; $ github_url &lt;glue&gt; "https://raw.githubusercontent.com/rfordatascience/tidytue…</span></span></code></pre></div>
@@ -309,7 +302,7 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb15"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">all_tt_data</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 449</span></span>
+<span><span class="co">#&gt; Rows: 453</span></span>
 <span><span class="co">#&gt; Columns: 9</span></span>
 <span><span class="co">#&gt; $ year          &lt;int&gt; 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 20…</span></span>
 <span><span class="co">#&gt; $ week          &lt;int&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 1…</span></span>
@@ -327,7 +320,7 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">all_tt_meta</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 898</span></span>
+<span><span class="co">#&gt; Rows: 904</span></span>
 <span><span class="co">#&gt; Columns: 6</span></span>
 <span><span class="co">#&gt; $ year             &lt;int&gt; 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026,…</span></span>
 <span><span class="co">#&gt; $ week             &lt;int&gt; 1, 2, 3, 4, 4, 4, 4, 5, 6, 7, 8, 9, 9, 10, 10, 10, 11…</span></span>
@@ -342,7 +335,7 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">all_tt_var_details</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 10,723</span></span>
+<span><span class="co">#&gt; Rows: 10,768</span></span>
 <span><span class="co">#&gt; Columns: 11</span></span>
 <span><span class="co">#&gt; $ year         &lt;int&gt; 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 2026, 202…</span></span>
 <span><span class="co">#&gt; $ week         &lt;int&gt; 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, …</span></span>
@@ -363,13 +356,14 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb18"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">all_tt_combined</span><span class="op">$</span><span class="va">title</span><span class="op">[</span><span class="op">!</span><span class="fu"><a href="https://rdrr.io/r/base/NA.html" class="external-link">is.na</a></span><span class="op">(</span><span class="va">all_tt_combined</span><span class="op">$</span><span class="va">data_files</span><span class="op">)</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="co">#&gt; [1] 432</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] 437</span></span></code></pre></div>
 </div>
-<p>The <code>test-data.R</code> tests confirm every file in <code>tt_github_urls</code> appears in <code>all_tt_combined</code>.</p>
+<p>A title that ran in more than one week gets the year appended (“Olympic Medals” ran in 2021 and 2024, so it becomes “Olympic Medals (2021)” and “Olympic Medals (2024)”), so each title loads one week’s files.</p>
+<p>The <code>test-data.R</code> tests confirm every file in <code>tt_github_urls</code> appears in <code>all_tt_combined</code>. They also check that each title maps to one week.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb19"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://pillar.r-lib.org/reference/glimpse.html" class="external-link">glimpse</a></span><span class="op">(</span><span class="va">all_tt_combined</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Rows: 28,738</span></span>
+<span><span class="co">#&gt; Rows: 28,821</span></span>
 <span><span class="co">#&gt; Columns: 20</span></span>
 <span><span class="co">#&gt; $ title         &lt;chr&gt; "Bring your own data from 2025!", "The Languages of Afri…</span></span>
 <span><span class="co">#&gt; $ clean_title   &lt;chr&gt; "bring_your_own_data_from_2025", "the_languages_of_afric…</span></span>
@@ -402,8 +396,8 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb20"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ttd</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_tt_data.html">load_tt_data</a></span><span class="op">(</span><span class="st">"Netflix Titles"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:33:59] Starting import for netflix_titles.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2021/2021-04-20/netflix_titles.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:00] Successfully loaded netflix_titles.csv</span></span></code></pre></div>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:08] Starting import for netflix_titles.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2021/2021-04-20/netflix_titles.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:08] Successfully loaded netflix_titles.csv</span></span></code></pre></div>
 </div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb21"><pre class="downlit sourceCode r">
@@ -423,10 +417,10 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb23"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ttd2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_tt_data.html">load_tt_data</a></span><span class="op">(</span><span class="st">"Space Launches"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:00] Starting import for agencies.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/agencies.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:00] Successfully loaded agencies.csv</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:00] Starting import for launches.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/launches.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:00] Successfully loaded launches.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:08] Starting import for agencies.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/agencies.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:08] Successfully loaded agencies.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:08] Starting import for launches.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-01-15/launches.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:09] Successfully loaded launches.csv</span></span>
 <span><span class="co"># store names </span></span>
 <span><span class="va">ttd2_nms</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ttd2</span><span class="op">)</span></span>
 <span><span class="co"># check attr</span></span>
@@ -481,12 +475,12 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb24"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ttd3</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_tt_data.html">load_tt_data</a></span><span class="op">(</span><span class="st">"Moore’s Law"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:00] Starting import for cpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/cpu.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:00] Successfully loaded cpu.csv</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:00] Starting import for gpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/gpu.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:00] Successfully loaded gpu.csv</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:00] Starting import for ram.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/ram.csv</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:00] Successfully loaded ram.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:09] Starting import for cpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/cpu.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:09] Successfully loaded cpu.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:09] Starting import for gpu.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/gpu.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:09] Successfully loaded gpu.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:09] Starting import for ram.csv from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2019/2019-09-03/ram.csv</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:09] Successfully loaded ram.csv</span></span>
 <span><span class="va">ttd3_nms</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ttd3</span><span class="op">)</span></span>
 <span><span class="co"># attr</span></span>
 <span><span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span>.x <span class="op">=</span> <span class="va">ttd3</span>, .f <span class="op">=</span> <span class="va">attr</span>, <span class="st">"clean_title"</span><span class="op">)</span></span>
@@ -538,30 +532,30 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb25"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ttd_many</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_tt_data.html">load_tt_data</a></span><span class="op">(</span><span class="st">"LEGO database"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:00] Starting import for colors.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/colors.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:01] Successfully loaded colors.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:01] Starting import for elements.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/elements.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:01] Successfully loaded elements.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:01] Starting import for inventories.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventories.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:01] Successfully loaded inventories.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:01] Starting import for inventory_minifigs.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_minifigs.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:01] Successfully loaded inventory_minifigs.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:01] Starting import for inventory_parts.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_parts.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:02] Successfully loaded inventory_parts.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:03] Starting import for inventory_sets.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_sets.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:03] Successfully loaded inventory_sets.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:03] Starting import for minifigs.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/minifigs.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:03] Successfully loaded minifigs.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:03] Starting import for part_categories.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/part_categories.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:03] Successfully loaded part_categories.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:03] Starting import for part_relationships.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/part_relationships.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:03] Successfully loaded part_relationships.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:03] Starting import for parts.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/parts.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:04] Successfully loaded parts.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:04] Starting import for sets.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/sets.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:04] Successfully loaded sets.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:04] Starting import for themes.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/themes.csv.gz</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:04] Successfully loaded themes.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:09] Starting import for colors.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/colors.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:09] Successfully loaded colors.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:09] Starting import for elements.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/elements.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:09] Successfully loaded elements.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:09] Starting import for inventories.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventories.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:09] Successfully loaded inventories.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:09] Starting import for inventory_minifigs.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_minifigs.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:09] Successfully loaded inventory_minifigs.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:09] Starting import for inventory_parts.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_parts.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:10] Successfully loaded inventory_parts.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:11] Starting import for inventory_sets.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/inventory_sets.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:11] Successfully loaded inventory_sets.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:11] Starting import for minifigs.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/minifigs.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:11] Successfully loaded minifigs.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:11] Starting import for part_categories.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/part_categories.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:11] Successfully loaded part_categories.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:11] Starting import for part_relationships.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/part_relationships.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:11] Successfully loaded part_relationships.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:11] Starting import for parts.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/parts.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:11] Successfully loaded parts.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:12] Starting import for sets.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/sets.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:12] Successfully loaded sets.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:12] Starting import for themes.csv.gz from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2022/2022-09-06/themes.csv.gz</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:12] Successfully loaded themes.csv.gz</span></span>
 <span><span class="va">ttd_many_nms</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ttd_many</span><span class="op">)</span></span>
 <span><span class="co"># check attr</span></span>
 <span><span class="fu">purrr</span><span class="fu">::</span><span class="fu"><a href="https://purrr.tidyverse.org/reference/map.html" class="external-link">map</a></span><span class="op">(</span>.x <span class="op">=</span> <span class="va">ttd_many</span>, .f <span class="op">=</span> <span class="va">attr</span>, <span class="st">"clean_title"</span><span class="op">)</span></span>
@@ -648,8 +642,8 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb26"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ttd_xlsx</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/load_tt_data.html">load_tt_data</a></span><span class="op">(</span><span class="st">"Craft Beer USA"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:04] Starting import for week15_beers.xlsx from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2018/2018-07-10/week15_beers.xlsx</span></span>
-<span><span class="co">#&gt; SUCCESS [2026-12-10 08:34:04] Successfully loaded week15_beers.xlsx</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:12] Starting import for week15_beers.xlsx from https://raw.githubusercontent.com/rfordatascience/tidytuesday/refs/heads/main/data/2018/2018-07-10/week15_beers.xlsx</span></span>
+<span><span class="co">#&gt; SUCCESS [2026-12-16 19:14:12] Successfully loaded week15_beers.xlsx</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">ttd_xlsx</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "week15_beers.xlsx"</span></span></code></pre></div>
 </div>
@@ -665,8 +659,8 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb28"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ttd_meta</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_tt_title_meta.html">get_tt_title_meta</a></span><span class="op">(</span>ttd <span class="op">=</span> <span class="va">ttd</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:04] Datasets in list: netflix_titles.csv</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:04] Created metadata tibble with 14 rows covering 1 datasets</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:12] Datasets in list: netflix_titles.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:12] Created metadata tibble with 14 rows covering 1 datasets</span></span>
 <span><span class="va">ttd_meta</span></span>
 <span><span class="co">#&gt; # A tibble: 14 × 4</span></span>
 <span><span class="co">#&gt;    clean_title    dataset            col          col_type </span></span>
@@ -700,8 +694,8 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb30"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ttd2_meta</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_tt_title_meta.html">get_tt_title_meta</a></span><span class="op">(</span>ttd <span class="op">=</span> <span class="va">ttd2</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:04] Datasets in list: agencies.csv, launches.csv</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:04] Created metadata tibble with 33 rows covering 2 datasets</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:12] Datasets in list: agencies.csv, launches.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:12] Created metadata tibble with 33 rows covering 2 datasets</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">ttd2_meta</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 4</span></span>
 <span><span class="co">#&gt;   clean_title    dataset      col        col_type </span></span>
@@ -716,8 +710,8 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb31"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ttd3_meta</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_tt_title_meta.html">get_tt_title_meta</a></span><span class="op">(</span>ttd <span class="op">=</span> <span class="va">ttd3</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:04] Datasets in list: cpu.csv, gpu.csv, ram.csv</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:04] Created metadata tibble with 30 rows covering 3 datasets</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:12] Datasets in list: cpu.csv, gpu.csv, ram.csv</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:12] Created metadata tibble with 30 rows covering 3 datasets</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">ttd3_meta</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 4</span></span>
 <span><span class="co">#&gt;   clean_title dataset col                  col_type </span></span>
@@ -732,8 +726,8 @@
 <div class="cell">
 <div class="sourceCode cell-code" id="cb32"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ttd_many_meta</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/get_tt_title_meta.html">get_tt_title_meta</a></span><span class="op">(</span>ttd <span class="op">=</span> <span class="va">ttd_many</span><span class="op">)</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:04] Datasets in list: colors.csv.gz, elements.csv.gz, inventories.csv.gz, inventory_minifigs.csv.gz, inventory_parts.csv.gz, inventory_sets.csv.gz, minifigs.csv.gz, part_categories.csv.gz, part_relationships.csv.gz, parts.csv.gz, sets.csv.gz, themes.csv.gz</span></span>
-<span><span class="co">#&gt; INFO [2026-12-10 08:34:04] Created metadata tibble with 67 rows covering 12 datasets</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:12] Datasets in list: colors.csv.gz, elements.csv.gz, inventories.csv.gz, inventory_minifigs.csv.gz, inventory_parts.csv.gz, inventory_sets.csv.gz, minifigs.csv.gz, part_categories.csv.gz, part_relationships.csv.gz, parts.csv.gz, sets.csv.gz, themes.csv.gz</span></span>
+<span><span class="co">#&gt; INFO [2026-12-16 19:14:12] Created metadata tibble with 67 rows covering 12 datasets</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">ttd_many_meta</span><span class="op">)</span></span>
 <span><span class="co">#&gt; # A tibble: 6 × 4</span></span>
 <span><span class="co">#&gt;   clean_title   dataset         col        col_type </span></span>

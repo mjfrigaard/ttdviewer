@@ -12,12 +12,12 @@ checks which functions are named in `tests/`.
 report <- glockr::glockr_report("..")
 report
 #> <glockr_report> ttdviewer (R app-pkg)
-#> Source:     32 files, 1138 SLOC, 59% comments
-#> Tests:      test:code 0.7, 10/45 functions never named in tests
-#> Complexity: 12.8 per 100 SLOC; top 20% of files hold 55%
-#> Hotspot:    load_tt_data.R (22)
+#> Source:     32 files, 1096 SLOC, 62% comments
+#> Tests:      test:code 0.8, 9/46 functions never named in tests
+#> Complexity: 12.7 per 100 SLOC; top 20% of files hold 54%
+#> Hotspot:    load_tt_data.R (21)
 #> DRYness:    0.78
-#> Untested:   check_ttd_log_cols, check_ttd_cat_cols, check_ttd_list_cols, check_ttd_date_cols, .guess_encoding, check_ttd_num_cols, ctr, mod_list_ui, test_logger, test_title_cleaning
+#> Untested:   check_ttd_log_cols, check_ttd_cat_cols, check_ttd_date_cols, check_ttd_list_cols, .guess_encoding, check_ttd_num_cols, mod_list_ui, test_title_cleaning, test_logger
 #> Flags:      none
 ```
 
@@ -29,13 +29,13 @@ flag.
 | Metric                   | Value                 | Flag when        |
 |:-------------------------|:----------------------|:-----------------|
 | Source files             | 32                    |                  |
-| Source lines of code     | 1138                  |                  |
-| Comment %                | 59                    | \< 15            |
-| Test:Code                | 0.7                   | \< 0.5           |
-| Untested functions       | 10/45                 | \> 30%           |
-| Complexity per 100 SLOC  | 12.8                  |                  |
-| Top 20% complexity share | 55%                   |                  |
-| Most complex file        | `load_tt_data.R` (22) | complexity \> 60 |
+| Source lines of code     | 1096                  |                  |
+| Comment %                | 62                    | \< 15            |
+| Test:Code                | 0.8                   | \< 0.5           |
+| Untested functions       | 9/46                  | \> 30%           |
+| Complexity per 100 SLOC  | 12.7                  |                  |
+| Top 20% complexity share | 54%                   |                  |
+| Most complex file        | `load_tt_data.R` (21) | complexity \> 60 |
 | Files over 300 SLOC      | 0                     | \> 0             |
 | DRYness                  | 0.78                  | \< 0.6           |
 
@@ -52,16 +52,16 @@ unsupported file, and the zip and encoding helpers.
 
 | File | Code | Comments | Complexity | Complexity per 100 lines | DRYness |
 |:---|---:|---:|---:|---:|---:|
-| load_tt_data.R | 133 | 40 | 22 | 16.5 | 0.78 |
+| load_tt_data.R | 133 | 49 | 21 | 15.8 | 0.77 |
 | inspect_plot.R | 77 | 27 | 13 | 16.9 | 0.82 |
 | mod_summary.R | 97 | 19 | 12 | 12.4 | 0.80 |
-| extract_dataset_title.R | 46 | 39 | 11 | 23.9 | 0.79 |
-| mod_plot.R | 138 | 31 | 9 | 6.5 | 0.78 |
+| mod_plot.R | 130 | 31 | 9 | 6.9 | 0.78 |
 | get_tt_title_meta.R | 56 | 21 | 7 | 12.5 | 0.72 |
 | display_type.R | 44 | 14 | 7 | 15.9 | 0.82 |
 | test_logger.R | 17 | 13 | 6 | 35.3 | 0.67 |
+| extract_dataset_title.R | 12 | 39 | 6 | 50.0 | 0.75 |
 | check_ttd_num_cols.R | 10 | 11 | 6 | 60.0 | 0.81 |
-| mod_input.R | 92 | 20 | 5 | 5.4 | 0.81 |
+| mod_input.R | 93 | 20 | 5 | 5.4 | 0.81 |
 | clean_title_string.R | 22 | 28 | 5 | 22.7 | 0.74 |
 | check_col_types.R | 19 | 31 | 5 | 26.3 | 0.83 |
 | check_ttd_date_cols.R | 15 | 11 | 5 | 33.3 | 0.85 |
@@ -70,17 +70,17 @@ unsupported file, and the zip and encoding helpers.
 | check_ttd_list_cols.R | 10 | 11 | 5 | 50.0 | 0.81 |
 | download_tt_data.R | 32 | 34 | 4 | 12.5 | 0.66 |
 | logr_msg.R | 23 | 56 | 3 | 13.0 | 0.80 |
-| launch.R | 12 | 39 | 3 | 25.0 | 0.85 |
-| app_server.R | 62 | 24 | 2 | 3.2 | 0.70 |
+| app_server.R | 62 | 22 | 2 | 3.2 | 0.67 |
 | mod_download.R | 46 | 20 | 2 | 4.3 | 0.80 |
 | extract_file_names.R | 10 | 12 | 2 | 20.0 | 0.72 |
+| launch.R | 9 | 38 | 2 | 22.2 | 0.85 |
 | get_intersecting_cols.R | 6 | 16 | 2 | 33.3 | 0.82 |
 | mod_list.R | 38 | 15 | 0 | 0.0 | 0.72 |
 | app_ui.R | 34 | 10 | 0 | 0.0 | 0.84 |
 | test_title_cleaning.R | 29 | 16 | 0 | 0.0 | 0.85 |
 | summarise_tt_data.R | 23 | 18 | 0 | 0.0 | 0.71 |
-| ctr.R | 12 | 30 | 0 | 0.0 | 0.83 |
-| globals.R | 5 | 1 | 0 | 0.0 | 1.00 |
+| ctr.R | 13 | 30 | 0 | 0.0 | 0.84 |
+| globals.R | 6 | 2 | 0 | 0.0 | 1.00 |
 | has_min_cols.R | 4 | 17 | 0 | 0.0 | 0.81 |
 | ttd_length.R | 3 | 12 | 0 | 0.0 | 0.73 |
 | tstmp.R | 3 | 12 | 0 | 0.0 | 0.73 |
@@ -92,14 +92,13 @@ below.
 
 - `check_ttd_log_cols`
 - `check_ttd_cat_cols`
-- `check_ttd_list_cols`
 - `check_ttd_date_cols`
+- `check_ttd_list_cols`
 - `.guess_encoding`
 - `check_ttd_num_cols`
-- `ctr`
 - `mod_list_ui`
-- `test_logger`
 - `test_title_cleaning`
+- `test_logger`
 
 This list comes from a name match, not line coverage. See
 [`vignette("code-health")`](https://mjfrigaard.github.io/ttdviewer/articles/code-health.md)

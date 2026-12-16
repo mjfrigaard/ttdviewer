@@ -16,7 +16,7 @@ A character string of the current date and time.
 
 ``` r
 tstmp()
-#> [1] "2026-12-10-08.33.07"
+#> [1] "2026-12-16-19.13.15"
 cat(paste("Last updated:", tstmp()))
-#> Last updated: 2026-12-10-08.33.07
+#> Last updated: 2026-12-16-19.13.15
 ```
