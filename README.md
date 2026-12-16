@@ -1,4 +1,5 @@
 
+
 # The \#TidyTuesday data viewer
 
 <!-- badges: start -->
@@ -25,17 +26,17 @@ features below:
     package](https://alastairrushworth.com/inspectdf/) ‘*summarise
     missingness, categorical levels, numeric distribution, correlation,
     column types and memory usage*’ are available on the Graphs tab.
-5.  The sidebar downloads one file, or all files, as CSV or parquet.
-    All files from a title with several files download as one `.zip`.
+5.  The sidebar downloads one file, or all files, as CSV or parquet. All
+    files from a title with several files download as one `.zip`.
 
 ## Architecture
 
 The app is packaged as a Shiny application with a single entry point
 that wires UI and server logic together. The server loads the selected
-dataset, routes it through module servers, and then exposes the
-reactive outputs to the UI panels.
+dataset, routes it through module servers, and then exposes the reactive
+outputs to the UI panels.
 
-```mermaid
+``` mermaid
 %%{init: {'theme': 'neutral','themeVariables': { 'fontFamily': 'monospace', 'fontSize':'11px'}}}%%
 flowchart LR
   Launch["launch()"] --> UI["app_ui()"]
