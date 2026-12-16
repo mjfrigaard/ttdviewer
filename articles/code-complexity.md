@@ -17,7 +17,7 @@ report
 #> Complexity: 12.7 per 100 SLOC; top 20% of files hold 54%
 #> Hotspot:    load_tt_data.R (21)
 #> DRYness:    0.78
-#> Untested:   check_ttd_log_cols, check_ttd_cat_cols, check_ttd_date_cols, check_ttd_list_cols, .guess_encoding, check_ttd_num_cols, mod_list_ui, test_title_cleaning, test_logger
+#> Untested:   check_ttd_date_cols, check_ttd_num_cols, .guess_encoding, test_title_cleaning, check_ttd_log_cols, test_logger, mod_list_ui, check_ttd_cat_cols, check_ttd_list_cols
 #> Flags:      none
 ```
 
@@ -82,23 +82,23 @@ unsupported file, and the zip and encoding helpers.
 | ctr.R | 13 | 30 | 0 | 0.0 | 0.84 |
 | globals.R | 6 | 2 | 0 | 0.0 | 1.00 |
 | has_min_cols.R | 4 | 17 | 0 | 0.0 | 0.81 |
-| ttd_length.R | 3 | 12 | 0 | 0.0 | 0.73 |
 | tstmp.R | 3 | 12 | 0 | 0.0 | 0.73 |
+| ttd_length.R | 3 | 12 | 0 | 0.0 | 0.73 |
 
 ## Untested functions
 
 Any function whose name never appears in a file under `tests/` is listed
 below.
 
-- `check_ttd_log_cols`
-- `check_ttd_cat_cols`
 - `check_ttd_date_cols`
-- `check_ttd_list_cols`
-- `.guess_encoding`
 - `check_ttd_num_cols`
-- `mod_list_ui`
+- `.guess_encoding`
 - `test_title_cleaning`
+- `check_ttd_log_cols`
 - `test_logger`
+- `mod_list_ui`
+- `check_ttd_cat_cols`
+- `check_ttd_list_cols`
 
 This list comes from a name match, not line coverage. See
 [`vignette("code-health")`](https://mjfrigaard.github.io/ttdviewer/articles/code-health.md)

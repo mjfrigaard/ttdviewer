@@ -60,6 +60,8 @@
   : Summary Server Module
 - [`mod_summary_ui()`](https://mjfrigaard.github.io/ttdviewer/reference/mod_summary_ui.md)
   : Summary UI Module
+- [`test_logger()`](https://mjfrigaard.github.io/ttdviewer/reference/test_logger.md)
+  : Test Logger (Test Utility)
 - [`test_title_cleaning()`](https://mjfrigaard.github.io/ttdviewer/reference/test_title_cleaning.md)
   : Test Dataset Title Cleaning
 - [`tstmp()`](https://mjfrigaard.github.io/ttdviewer/reference/tstmp.md)
