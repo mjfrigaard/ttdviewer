@@ -9,7 +9,7 @@
 #'
 #' @return Called for its side-effect of writing to the log output.
 #'
-#' @keywords internal
+#' @export
 #'
 test_logger <- function(start = NULL, end = NULL, msg) {
   if (is.null(start) & is.null(end)) {

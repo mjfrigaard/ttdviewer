@@ -20,4 +20,3 @@ Called for its side-effect of writing to the log output.
 Emits structured log messages to the test output, suitable for bracketing
 test blocks with start/end markers.
 }
-\keyword{internal}
