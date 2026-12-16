@@ -39,10 +39,6 @@
 launch <- function(mode = c("start", "run"), options = list(), run = "b", ...) {
   mode <- match.arg(mode)
   display_type(run = run)
-  # load_tt_data() looks up all_tt_combined in the global environment
-  if (!exists("all_tt_combined", envir = .GlobalEnv)) {
-    utils::data("all_tt_combined", package = "ttdviewer", envir = .GlobalEnv)
-  }
   app <- shinyApp(ui = app_ui(), server = app_server, options = options)
 
   if (mode == "start") {

@@ -4,22 +4,16 @@ vignette: >
   %\VignetteIndexEntry{Graphs}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.dpi: 320
+    fig.width: 6
+    out.width: "80%"
+    fig.format: "png"
+    fig.align: "center"
 ---
-
-```{r}
-#| label: setup
-#| include: false
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  comment = "#>",
-    fig.dpi = 320,
-    fig.width = 6,
-    out.width = '80%',
-    fig.format =  "png",
-    fig.align = 'center'
-)
-```
-
 
 ```{r}
 #| label: package

@@ -4,18 +4,13 @@ vignette: >
   %\VignetteIndexEntry{Data}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    error: true
+    echo: true
+    comment: "#>"
 ---
-
-```{r}
-#| label: setup
-#| include: false
-knitr::opts_chunk$set(
-  collapse = TRUE,
-  error = TRUE,
-  echo = TRUE,
-  comment = "#>"
-)
-```
 
 ```{r}
 #| label: package
@@ -75,21 +70,26 @@ If we dig a little deeper into the structure of the `.tt` attributes, we see the
 str(attr(tt_data, ".tt"))
 ```
 
-* a small `.files` dataset with `data_files`, `data_type` and `delim`  
-    ```{r}
-    attr(tt_data, ".tt") |> 
-      attr(".files")
-    ```
-* the `.readme` list (as `html_document`), and  
-    ```{r}
-    attr(tt_data, ".tt") |> 
-      attr(".readme")
-    ```
-* the `.date` we passed to `tt_load`   
-    ```{r}
-    attr(tt_data, ".tt") |> 
-      attr(".date")
-    ```
+The `.files` attribute is a small dataset with `data_files`, `data_type`, and `delim`:
+
+```{r}
+attr(tt_data, ".tt") |> 
+  attr(".files")
+```
+
+The `.readme` attribute is the README as an `html_document`:
+
+```{r}
+attr(tt_data, ".tt") |> 
+  attr(".readme")
+```
+
+The `.date` attribute is the date we passed to `tt_load()`:
+
+```{r}
+attr(tt_data, ".tt") |> 
+  attr(".date")
+```
 
 
 ### [ttmeta](https://r4ds.github.io/ttmeta/)
@@ -176,7 +176,9 @@ The app's dropdown lists only titles with at least one data file:
 length(unique(all_tt_combined$title[!is.na(all_tt_combined$data_files)]))
 ```
 
-The `test-data.R` tests confirm every file in `tt_github_urls` appears in `all_tt_combined`.
+A title that ran in more than one week gets the year appended ("Olympic Medals" ran in 2021 and 2024, so it becomes "Olympic Medals (2021)" and "Olympic Medals (2024)"), so each title loads one week's files.
+
+The `test-data.R` tests confirm every file in `tt_github_urls` appears in `all_tt_combined`. They also check that each title maps to one week.
 
 ```{r}
 #| label: all_tt_combined

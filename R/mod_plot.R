@@ -117,7 +117,7 @@ mod_plot_server <- function(id, ttd) {
             output[[out_id]] <- renderPlot({
               tryCatch({
                 inspect_plot(
-                  ttd = setNames(list(df), sel_ds),
+                  ttd = stats::setNames(list(df), sel_ds),
                   plots = plt
                 )
               }, error = function(err2) {
@@ -125,8 +125,8 @@ mod_plot_server <- function(id, ttd) {
                   message = sprintf("Error plotting %s:%s — %s",
                     sel_ds, plt, err2$message),
                   level = "ERROR")
-                plot.new()
-                text(0.5, 0.5, "Error generating plot", cex = 1.2, col = "red")
+                graphics::plot.new()
+                graphics::text(0.5, 0.5, "Error generating plot", cex = 1.2, col = "red")
               })
             })
           })
@@ -166,14 +166,6 @@ mod_plot_server <- function(id, ttd) {
       message = sprintf("mod_plot_server[%s]: setup complete", id),
       level = "SUCCESS")
 
-    return(
-      reactive({
-        list(
-          "dataset" = input$dataset,
-          "plots" = input$plots
-        )
-      })
-    ) |>
-      bindEvent(list(ttd_r(), input$dataset, input$plots), ignoreNULL = TRUE)
+    reactive(list(dataset = input$dataset, plots = input$plots))
   })
 }

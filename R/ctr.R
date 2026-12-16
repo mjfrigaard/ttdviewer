@@ -16,7 +16,7 @@
 #' @return Invisibly returns the original object `x`. The main purpose of the
 #' function is its side effect of printing the tree.
 #'
-#' @examples
+#' @examplesIf rlang::is_installed(c("lobstr", "crayon"))
 #' # Basic usage on a nested list
 #' ctr(list(a = 1, b = list(c = 2, d = 3)))
 #'
@@ -29,6 +29,7 @@
 #' @export
 #'
 ctr <- function(x = as.list(), depth = 10L, length = 50L) {
+  rlang::check_installed(c("lobstr", "crayon"), reason = "to use `ctr()`.")
   lobstr::tree(x,
     max_depth = depth,
     max_length = length,

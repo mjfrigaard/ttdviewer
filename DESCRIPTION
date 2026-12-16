@@ -14,7 +14,6 @@ Depends:
 Imports:
     bslib,
     dplyr,
-    ggplot2,
     glue,
     graphics,
     inspectdf,
@@ -29,7 +28,6 @@ Imports:
     snakecase,
     stats,
     tibble,
-    tools,
     utils,
     vroom,
     zip

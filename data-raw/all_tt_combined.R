@@ -32,4 +32,13 @@ all_tt_combined <- dplyr::left_join(
   relationship = "many-to-many"
 )
 
+# titles that ran in more than one week (e.g., "Olympic Medals" in 2021 and
+# 2024) get the year appended, so each title loads one week's files
+all_tt_combined <- all_tt_combined |>
+  dplyr::group_by(title) |>
+  dplyr::mutate(
+    title = if (dplyr::n_distinct(year, week) > 1) paste0(title, " (", year, ")") else title
+  ) |>
+  dplyr::ungroup()
+
 usethis::use_data(all_tt_combined, overwrite = TRUE)

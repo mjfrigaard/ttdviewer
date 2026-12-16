@@ -57,6 +57,18 @@ app_server <- function(input, output, session) {
         message = "Plot module initialized",
         level = "DEBUG")
 
+      # reactive values for app (inside tryCatch: uses the module returns)
+      output$dev <- renderUI({
+        vals <- list(
+          "data" = selected_data(),
+          "title" = dataset_title(),
+          "dataset" = selected_plots()[["dataset"]],
+          "plots" = selected_plots()[["plots"]]
+        )
+        # drop NULLs: listview() errors on them (e.g., while a new title loads)
+        listviewerlite::listview(Filter(Negate(is.null), vals))
+      })
+
       logr_msg(
         message = "All modules successfully initialized",
         level = "SUCCESS")
@@ -84,19 +96,5 @@ app_server <- function(input, output, session) {
       )
     }
   )
-
-  # reactive values for app
-  output$dev <- renderUI({
-    vals <- list(
-      "data" = selected_data(),
-      "title" = dataset_title(),
-      "dataset" = selected_plots()[['dataset']],
-      "plots" = selected_plots()[['plots']]
-    )
-    # vals <- reactiveValuesToList(x = input, all.names = TRUE)
-    # listviewerlite::listview(selected_plots())
-    # drop NULLs: listview() errors on them (e.g., while a new title loads)
-    listviewerlite::listview(Filter(Negate(is.null), vals))
-  })
 
 }

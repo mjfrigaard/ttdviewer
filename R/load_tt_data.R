@@ -6,7 +6,7 @@
 .load_xlsx <- function(url) {
   tmp <- tempfile(fileext = ".xlsx")
   on.exit(unlink(tmp), add = TRUE)
-  download.file(url, tmp, quiet = TRUE, mode = "wb")
+  utils::download.file(url, tmp, quiet = TRUE, mode = "wb")
   readxl::read_excel(tmp)
 }
 
@@ -20,7 +20,7 @@
   tmp <- tempfile(fileext = ".zip")
   dir <- tempfile("unzip_")
   on.exit(unlink(c(tmp, dir), recursive = TRUE), add = TRUE)
-  download.file(url, tmp, quiet = TRUE, mode = "wb")
+  utils::download.file(url, tmp, quiet = TRUE, mode = "wb")
   files <- utils::unzip(tmp, exdir = dir)
   files <- files[grepl("\\.(csv|tsv)$", files, ignore.case = TRUE) &
                  !grepl("__MACOSX", files, fixed = TRUE)]
@@ -76,6 +76,19 @@
 
 ### \--- LOAD TIDY TUESDAY DATA --\ ----
 
+#' TidyTuesday title index
+#'
+#' Returns the package dataset `all_tt_combined`. Wrapped in a function so
+#' tests can mock it with `local_mocked_bindings()`.
+#'
+#' @return The `all_tt_combined` tibble.
+#'
+#' @keywords internal
+#'
+tt_index <- function() {
+  ttdviewer::all_tt_combined
+}
+
 #' Load TidyTuesday Datasets from GitHub by Title
 #'
 #' Filters the internal dataset `all_tt_combined` by `title` and loads the
@@ -112,11 +125,7 @@ load_tt_data <- function(title) {
   requireNamespace("vroom",  quietly = TRUE)
   requireNamespace("readxl", quietly = TRUE)
 
-  if (!exists("all_tt_combined", envir = .GlobalEnv)) {
-    stop("Internal dataset `all_tt_combined` not found in global environment.")
-  }
-
-  df <- get("all_tt_combined", envir = .GlobalEnv)
+  df <- tt_index()
 
   if (!title %in% df$title) {
     stop(glue::glue("No entries found for title: '{title}'"))

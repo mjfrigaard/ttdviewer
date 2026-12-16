@@ -18,14 +18,39 @@ make_tt_fixture <- function(data_files, data_type,
   )
 }
 
-# Inject fixture into .GlobalEnv; defer() cleans up when the test exits
-setup_tt_env <- function(tbl) {
-  assign("all_tt_combined", tbl, envir = .GlobalEnv)
-  withr::defer(
-    suppressWarnings(rm("all_tt_combined", envir = .GlobalEnv)),
-    envir = parent.frame()
-  )
+# Mock the title index with a fixture for the calling test
+setup_tt_env <- function(tbl, env = parent.frame()) {
+  local_mocked_bindings(tt_index = function() tbl, .env = env)
 }
+
+# ── Title index ───────────────────────────────────────────────────────────────
+
+test_that("tt_index() returns the package data, not a global copy", {
+  withr::defer(suppressWarnings(rm("all_tt_combined", envir = .GlobalEnv)))
+  assign("all_tt_combined", make_tt_fixture("x.csv", "csv"), envir = .GlobalEnv)
+  idx <- tt_index()
+  expect_true("Base R Penguins" %in% idx$title)
+  expect_false("Test Dataset" %in% idx$title)
+})
+
+test_that("load_tt_data() works with no all_tt_combined in the global env", {
+  expect_false(exists("all_tt_combined", envir = .GlobalEnv, inherits = FALSE))
+  local_mocked_bindings(
+    vroom = function(file, delim, ...) .fake_df,
+    .package = "vroom"
+  )
+  result <- load_tt_data("Netflix Titles")
+  expect_named(result, "netflix_titles.csv")
+})
+
+test_that("launch() does not write all_tt_combined to the global env", {
+  withr::defer(suppressWarnings(rm("all_tt_combined", envir = .GlobalEnv)))
+  suppressWarnings(rm("all_tt_combined", envir = .GlobalEnv))
+  local_mocked_bindings(display_type = function(...) invisible(NULL))
+  app <- launch(mode = "run")
+  expect_s3_class(app, "shiny.appobj")
+  expect_false(exists("all_tt_combined", envir = .GlobalEnv, inherits = FALSE))
+})
 
 # ── Input validation ──────────────────────────────────────────────────────────
 

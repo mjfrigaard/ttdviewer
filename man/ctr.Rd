@@ -28,6 +28,7 @@ are collapsed, class names are printed in blue, and values are printed
 in green. Newlines in values are removed to keep the output concise.
 }
 \examples{
+\dontshow{if (rlang::is_installed(c("lobstr", "crayon"))) withAutoprint(\{ # examplesIf}
 # Basic usage on a nested list
 ctr(list(a = 1, b = list(c = 2, d = 3)))
 
@@ -36,5 +37,5 @@ ctr(list(a = 1, b = list(c = list(d = 4))), depth = 2)
 
 # Show only up to 5 elements for large atomic vectors
 ctr(as.list(1:100), length = 5)
-
+\dontshow{\}) # examplesIf}
 }

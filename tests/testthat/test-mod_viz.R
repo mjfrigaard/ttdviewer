@@ -65,3 +65,11 @@ test_that("mod_plot_server logs no error while data is purged", {
   })
   expect_false("ERROR" %in% levels)
 })
+
+test_that("mod_plot_server returns a plain reactive (no bindEvent)", {
+  ttd <- reactiveVal(list(a.csv = data.frame(x = 1:3)))
+  testServer(mod_plot_server, args = list(ttd = ttd), {
+    expect_true(is.reactive(session$returned))
+    expect_false(inherits(session$returned, "reactive.event"))
+  })
+})

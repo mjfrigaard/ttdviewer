@@ -46,49 +46,10 @@ extract_dataset_title <- function(dataset_title) {
 
   logr_msg(paste("Extracting clean title for:", dataset_title), level = "DEBUG")
 
-  tryCatch({
-      if (dataset_title != "") {
-        title_exists <- TRUE
-      } else {
-        logr_msg("Empty dataset_title provided", level = "WARN")
-        return("empty_dataset")
-      }
+  if (dataset_title == "") {
+    logr_msg("Empty dataset_title provided", level = "WARN")
+    return("empty_dataset")
+  }
 
-      if (title_exists) {
-        logr_msg(
-          paste("Dataset title found in metadata!", dataset_title),
-          level = "SUCCESS"
-        )
-        cleaned_title <- clean_title_string(dataset_title)
-        return(cleaned_title)
-      }
-
-      title_tbl <- dplyr::inner_join(all_tt_data, all_tt_meta,
-        by = c("year", "week")
-      ) |>
-        dplyr::filter(title == dataset_title) |>
-        dplyr::mutate(
-          clean_title = clean_title_string(title)
-        ) |>
-        dplyr::select(clean_title)
-
-      cleaned_result <- unique(title_tbl[["clean_title"]])
-
-      if (length(cleaned_result) == 0) {
-        logr_msg("No clean title extracted, using fallback", level = "WARN")
-        return(clean_title_string(dataset_title))
-      }
-
-      logr_msg(
-        paste("Successfully extracted clean title:", cleaned_result[1]),
-        level = "DEBUG"
-      )
-
-      return(cleaned_result[1])
-    },
-    error = function(e) {
-      logr_msg(paste("Error extracting dataset title:", e$message), level = "ERROR")
-      return(clean_title_string(dataset_title))
-    }
-  )
+  clean_title_string(dataset_title)
 }
