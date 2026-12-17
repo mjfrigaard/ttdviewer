@@ -16,7 +16,8 @@ Integer length of \code{ttd} (counting only data frames)
 Determine Length of TidyTuesday Data
 }
 \examples{
-ttd <- load_tt_data("Moore's Law")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+ttd <- load_tt_data("posit::conf talks")
 ttd_length(ttd)
-
+\dontshow{\}) # examplesIf}
 }

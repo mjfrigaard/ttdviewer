@@ -29,10 +29,11 @@ Analyzes TidyTuesday datasets and generates inspection plots based on
 data characteristics and number of datasets.
 }
 \examples{
-ttd <- load_tt_data("Moore’s Law")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+ttd <- load_tt_data("posit::conf talks")
 
 inspect_plot(ttd)
 inspect_plot(ttd, plots = c("types", "mem"))
 inspect_plot(ttd, plots = "cor")
-
+\dontshow{\}) # examplesIf}
 }

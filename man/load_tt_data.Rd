@@ -41,6 +41,7 @@ different columns, only the widest file is kept (with a warning in the log)
 }
 
 \examples{
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
 load_tt_data("posit::conf talks")
-
+\dontshow{\}) # examplesIf}
 }

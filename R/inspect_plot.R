@@ -18,8 +18,8 @@
 #'
 #' @export
 #'
-#' @examples
-#' ttd <- load_tt_data("Moore’s Law")
+#' @examplesIf interactive()
+#' ttd <- load_tt_data("posit::conf talks")
 #'
 #' inspect_plot(ttd)
 #' inspect_plot(ttd, plots = c("types", "mem"))

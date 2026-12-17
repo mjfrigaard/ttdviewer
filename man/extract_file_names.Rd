@@ -16,7 +16,8 @@ Character vector of file names with extensions included
 Extract File Names from TidyTuesday Data Object
 }
 \examples{
-ttd <- load_tt_data("Moore's Law")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+ttd <- load_tt_data("posit::conf talks")
 extract_file_names(ttd)
-
+\dontshow{\}) # examplesIf}
 }

@@ -21,7 +21,9 @@ Helper function to determine if a specific dataset has sufficient columns
 of a given type for analysis.
 }
 \examples{
-ttd <- load_tt_data("Moore's Law")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+ttd <- load_tt_data("posit::conf talks")
 num_cols <- check_col_types(ttd, "num")
 has_min_cols(num_cols, 1, min_count = 2)
+\dontshow{\}) # examplesIf}
 }

@@ -19,6 +19,8 @@ there are exactly two datasets in the
 \href{https://github.com/rfordatascience/tidytuesday}{TidyTuesday} data list.
 }
 \examples{
-ttd <- load_tt_data("Moore's Law")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+ttd <- load_tt_data("posit::conf talks")
 get_intersecting_cols(ttd)
+\dontshow{\}) # examplesIf}
 }

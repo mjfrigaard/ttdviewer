@@ -15,8 +15,8 @@
 #'
 #' @export
 #'
-#' @examples
-#' ttd <- load_tt_data("Moore's Law")
+#' @examplesIf interactive()
+#' ttd <- load_tt_data("posit::conf talks")
 #' meta <- get_tt_title_meta(ttd)
 #'
 get_tt_title_meta <- function(ttd) {

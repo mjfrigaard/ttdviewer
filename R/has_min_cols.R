@@ -11,8 +11,8 @@
 #'
 #' @export
 #'
-#' @examples
-#' ttd <- load_tt_data("Moore's Law")
+#' @examplesIf interactive()
+#' ttd <- load_tt_data("posit::conf talks")
 #' num_cols <- check_col_types(ttd, "num")
 #' has_min_cols(num_cols, 1, min_count = 2)
 has_min_cols <- function(col_list, dataset_idx, min_count = 1) {

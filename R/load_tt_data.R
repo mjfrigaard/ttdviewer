@@ -116,7 +116,7 @@ tt_index <- function() {
 #'
 #' @export
 #'
-#' @examples
+#' @examplesIf interactive()
 #' load_tt_data("posit::conf talks")
 #'
 load_tt_data <- function(title) {

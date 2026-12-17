@@ -6,8 +6,8 @@
 #'
 #' @export
 #'
-#' @examples
-#' ttd <- load_tt_data("Moore's Law")
+#' @examplesIf interactive()
+#' ttd <- load_tt_data("posit::conf talks")
 #' extract_file_names(ttd)
 #'
 extract_file_names <- function(tt_data) {

@@ -29,7 +29,8 @@ A wrapper function that checks for specific column types across all datasets
 in a \href{https://github.com/rfordatascience/tidytuesday}{TidyTuesday} data list.
 }
 \examples{
-ttd <- load_tt_data("Moore's Law")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+ttd <- load_tt_data("posit::conf talks")
 
 # Check for numeric columns
 check_col_types(ttd, "num")
@@ -39,4 +40,5 @@ check_col_types(ttd, "cat")
 
 # Check for logical columns
 check_col_types(ttd, "log")
+\dontshow{\}) # examplesIf}
 }

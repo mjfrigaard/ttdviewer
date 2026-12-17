@@ -23,9 +23,10 @@ Analyzes the column types across all datasets in a TidyTuesday data list
 and returns a \code{tibble} with column type information.
 }
 \examples{
-ttd <- load_tt_data("Moore's Law")
+\dontshow{if (interactive()) withAutoprint(\{ # examplesIf}
+ttd <- load_tt_data("posit::conf talks")
 meta <- get_tt_title_meta(ttd)
-
+\dontshow{\}) # examplesIf}
 }
 \seealso{
 \code{\link[=load_tt_data]{load_tt_data()}}

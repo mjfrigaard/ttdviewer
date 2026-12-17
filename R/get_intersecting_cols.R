@@ -11,8 +11,8 @@
 #'
 #' @export
 #'
-#' @examples
-#' ttd <- load_tt_data("Moore's Law")
+#' @examplesIf interactive()
+#' ttd <- load_tt_data("posit::conf talks")
 #' get_intersecting_cols(ttd)
 get_intersecting_cols <- function(ttd) {
   if (length(ttd) != 2) {
