@@ -35,8 +35,8 @@ A tibble with four columns:
 ## Examples
 
 ``` r
-ttd <- load_tt_data("Moore's Law")
-#> Error in load_tt_data("Moore's Law"): No entries found for title: 'Moore's Law'
+if (FALSE) { # interactive()
+ttd <- load_tt_data("posit::conf talks")
 meta <- get_tt_title_meta(ttd)
-#> Error: object 'ttd' not found
+}
 ```

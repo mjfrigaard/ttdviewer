@@ -25,8 +25,8 @@ intersections or if not exactly 2 datasets
 ## Examples
 
 ``` r
-ttd <- load_tt_data("Moore's Law")
-#> Error in load_tt_data("Moore's Law"): No entries found for title: 'Moore's Law'
+if (FALSE) { # interactive()
+ttd <- load_tt_data("posit::conf talks")
 get_intersecting_cols(ttd)
-#> Error: object 'ttd' not found
+}
 ```

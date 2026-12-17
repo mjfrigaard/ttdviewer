@@ -39,18 +39,16 @@ type, or `character(0)` if no columns of that type exist in that dataset
 ## Examples
 
 ``` r
-ttd <- load_tt_data("Moore's Law")
-#> Error in load_tt_data("Moore's Law"): No entries found for title: 'Moore's Law'
+if (FALSE) { # interactive()
+ttd <- load_tt_data("posit::conf talks")
 
 # Check for numeric columns
 check_col_types(ttd, "num")
-#> Error: object 'ttd' not found
 
 # Check for character columns
 check_col_types(ttd, "cat")
-#> Error: object 'ttd' not found
 
 # Check for logical columns
 check_col_types(ttd, "log")
-#> Error: object 'ttd' not found
+}
 ```

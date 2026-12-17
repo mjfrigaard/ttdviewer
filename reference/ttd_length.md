@@ -22,8 +22,8 @@ Integer length of `ttd` (counting only data frames)
 ## Examples
 
 ``` r
-ttd <- load_tt_data("Moore's Law")
-#> Error in load_tt_data("Moore's Law"): No entries found for title: 'Moore's Law'
+if (FALSE) { # interactive()
+ttd <- load_tt_data("posit::conf talks")
 ttd_length(ttd)
-#> Error: object 'ttd' not found
+}
 ```

@@ -17,7 +17,7 @@ report
 #> Complexity: 12.7 per 100 SLOC; top 20% of files hold 54%
 #> Hotspot:    load_tt_data.R (21)
 #> DRYness:    0.78
-#> Untested:   check_ttd_date_cols, check_ttd_num_cols, .guess_encoding, test_title_cleaning, check_ttd_log_cols, test_logger, mod_list_ui, check_ttd_cat_cols, check_ttd_list_cols
+#> Untested:   check_ttd_num_cols, check_ttd_date_cols, .guess_encoding, test_title_cleaning, check_ttd_log_cols, mod_list_ui, test_logger, check_ttd_cat_cols, check_ttd_list_cols
 #> Flags:      none
 ```
 
@@ -90,13 +90,13 @@ unsupported file, and the zip and encoding helpers.
 Any function whose name never appears in a file under `tests/` is listed
 below.
 
-- `check_ttd_date_cols`
 - `check_ttd_num_cols`
+- `check_ttd_date_cols`
 - `.guess_encoding`
 - `test_title_cleaning`
 - `check_ttd_log_cols`
-- `test_logger`
 - `mod_list_ui`
+- `test_logger`
 - `check_ttd_cat_cols`
 - `check_ttd_list_cols`
 

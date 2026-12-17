@@ -22,8 +22,8 @@ Character vector of file names with extensions included
 ## Examples
 
 ``` r
-ttd <- load_tt_data("Moore's Law")
-#> Error in load_tt_data("Moore's Law"): No entries found for title: 'Moore's Law'
+if (FALSE) { # interactive()
+ttd <- load_tt_data("posit::conf talks")
 extract_file_names(ttd)
-#> Error: object 'ttd' not found
+}
 ```

@@ -31,10 +31,9 @@ Logical indicating whether the dataset has sufficient columns
 ## Examples
 
 ``` r
-ttd <- load_tt_data("Moore's Law")
-#> Error in load_tt_data("Moore's Law"): No entries found for title: 'Moore's Law'
+if (FALSE) { # interactive()
+ttd <- load_tt_data("posit::conf talks")
 num_cols <- check_col_types(ttd, "num")
-#> Error: object 'ttd' not found
 has_min_cols(num_cols, 1, min_count = 2)
-#> Error: object 'num_cols' not found
+}
 ```
